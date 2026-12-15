@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX — AI Race Strategist</title>
+<meta name="claude:search" content="APEX is an F1 race strategy project page styled like a crimson motorsport magazine, with a rotating 3D wireframe car, technical sketches and waving race flags. It explains how real lap data is turned into a race simulator, then lets you replay any 2026 Grand Prix lap by lap on a dark pit-wall console and see 1,000 simulated finishes for staying out or pitting for soft, medium or hard tyres. It also shows how often the AI agreed with real pit walls.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/titillium-web@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/titillium-web@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/titillium-web@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-ops-one@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--crimson:#9b2b2e;--crimson-d:#6e1c1f;--glow:#ff3b47;--paper:#f6f3ee;--ink:#141414;--mute:#6b6560;
+  --carbon:#0d0d0f;--panel:#15151a;--edge:#2a2a31;--soft:#e8002d;--medium:#ffd12e;--hard:#f2f2ee;--inter:#39b54a;--wet:#1f74d4;--sc:#ffcc00;--vsc:#ff8a00;--ok:#2fd27a}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
+.btn{font:900 14px "Titillium Web";letter-spacing:.08em;text-transform:uppercase;padding:11px 18px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:transform .08s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.fill{background:#fff;color:var(--crimson);border-color:#fff}
+.btn.red{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.tyre{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font:900 11px "Titillium Web";border:4px solid;background:#111;flex:none}
+.tyre.S{border-color:var(--soft);color:var(--soft)}.tyre.M{border-color:var(--medium);color:var(--medium)}.tyre.H{border-color:var(--hard);color:var(--hard)}
+.tyre.I{border-color:var(--inter);color:var(--inter)}.tyre.W{border-color:var(--wet);color:var(--wet)}.tyre.U{border-color:#777;color:#777}
+/* race flags: a pole and a cloth that waves in 3D */
+.flag{--s:1;display:inline-flex;align-items:flex-start;width:calc(46px*var(--s));height:calc(40px*var(--s));perspective:calc(120px*var(--s));flex:none;vertical-align:middle}
+.flag .pole{width:calc(3px*var(--s));height:100%;background:linear-gradient(90deg,#999,#eee,#777);border-radius:2px}
+.flag .cloth{width:calc(40px*var(--s));height:calc(26px*var(--s));transform-origin:left center;animation:flagwave 1.1s ease-in-out infinite alternate;position:relative;overflow:hidden;box-shadow:0 2px 6px #0006;display:grid;place-items:center;font:900 calc(10px*var(--s)) "Titillium Web";color:#111;letter-spacing:.05em}
+.flag .cloth:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 0 20%,#0003 30%,#fff3 45%,#0000 60%,#0003 75%,#0000 90%);background-size:200% 100%;animation:ripple 1.1s linear infinite}
+@keyframes flagwave{from{transform:rotateY(-8deg) skewY(2deg)}to{transform:rotateY(-32deg) skewY(-4deg)}}
+@keyframes ripple{to{background-position:-200% 0}}
+.flag.still .cloth,.flag.still .cloth:after{animation:none}
+.f-green{background:#19a54b}.f-yellow,.f-sc,.f-vsc{background:#ffcc00}.f-red{background:#e0202c}.f-blue{background:#1f6fd8}
+.f-chequer{background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/calc(10px*var(--s)) calc(10px*var(--s))}
+/* sketches: technical drawings in dashed red frames */
+.sketch{background:#fff;border:3px dashed var(--crimson);padding:14px 14px 8px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #0000000d}
+.sketch.r{transform:rotate(1deg)}
+.sketch svg{width:100%;height:auto;display:block}
+.sketch figcaption{font:500 12px "JetBrains Mono";color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.sketch .ink{stroke:var(--crimson)}
+.sketch text{font-family:"JetBrains Mono";font-size:11px;fill:#333}
+.sketch.dark{background:#0b0b0d;border-color:#ff3b4799}
+.sketch.dark text{fill:#bbb}.sketch.dark figcaption{color:#888}
+/* 3D reveal + tilt */
+.js .rise{opacity:0;transform:perspective(900px) rotateX(38deg) translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rise.in{opacity:1;transform:none}
+.tilt{transition:transform .2s;transform-style:preserve-3d;will-change:transform}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:sticky;top:0;z-index:20;background:#111;color:#fff;border-bottom:3px solid var(--crimson)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav .logo{font:400 24px "Russo One";font-style:italic;letter-spacing:.04em;text-decoration:none}
+nav .logo b{color:var(--glow)}
+nav .links{display:flex;gap:20px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;font:700 14px "Titillium Web";letter-spacing:.1em;text-transform:uppercase;text-decoration:none;opacity:.8;white-space:nowrap;padding:16px 0}
+nav .links a:hover{opacity:1;color:var(--glow)}
+nav .btn{padding:7px 14px;min-height:36px;font-size:12px}
+@media(max-width:700px){nav .btn{display:none}nav .wrap{gap:14px}nav .links{gap:14px}nav .links a{font-size:12px}.verdict:after{width:44px}.verdict .why,.progress{max-width:calc(100% - 40px)}.verdict .lbl{padding-right:40px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">AP<b>E</b>X</a>
+  <div class="links"><a href="#project">Project</a><a href="#how">How it works</a><a href="#pitwall">Pit wall</a><a href="#results">Results</a><a href="#tech">Data &amp; tech</a></div>
+  <a class="btn red" href="#pitwall">Launch pit wall ›</a>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{background:var(--crimson);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:30px;padding-bottom:40px}
+.kicker{display:flex;justify-content:space-between;font-family:"Russo One";letter-spacing:.06em;color:#111;font-size:15px;border-bottom:3px solid #111;padding-bottom:6px}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;margin-top:22px}
+.kflag{display:flex;align-items:center;gap:10px}
+.stage{position:relative;aspect-ratio:16/10;width:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage .fallback{display:none;position:absolute;inset:0}
+.no3d .stage .fallback{display:block}.no3d .stage canvas,.no3d .stage .hint{display:none}
+.stage .hint{position:absolute;right:0;bottom:0;font:500 11px "JetBrains Mono";letter-spacing:.12em;opacity:.8;border:1px solid #fff8;padding:3px 8px}
+.stage .lab{position:absolute;left:0;top:0;font:500 11px "JetBrains Mono";letter-spacing:.12em;opacity:.85}
+.hero h1{margin:0;font-family:"Russo One";font-style:italic;font-weight:400;font-size:clamp(84px,14vw,180px);line-height:.85;transform:skewX(-8deg);
+  text-shadow:0 0 22px #ffffffa0,7px 8px 0 var(--crimson-d),8px 10px 18px #0008}
+.hero .tag{font-family:"Black Ops One";font-size:clamp(22px,2.6vw,32px);line-height:1.1;margin:18px 0 12px}
+.hero .tag b{color:#111}
+.hero p{max-width:540px;font-size:18px;margin:0 0 22px;opacity:.95}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.car{width:100%}
+.car .spin{transform-box:fill-box;transform-origin:center;animation:wheel 1.4s linear infinite}
+@keyframes wheel{to{transform:rotate(360deg)}}
+.speed{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 120px,#ffffff10 120px 122px);animation:speed 1.2s linear infinite;mask:linear-gradient(90deg,transparent,#000 40%,transparent)}
+@keyframes speed{to{background-position:-244px 0}}
+.ribbon{background:#111;color:#fff}
+.ribbon .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-top:20px;padding-bottom:20px}
+.ribbon div{border-left:3px solid var(--crimson);padding-left:12px}
+.ribbon b{display:block;font:400 clamp(24px,3vw,36px) "Black Ops One";line-height:1.1}
+.ribbon span{font-size:14px;opacity:.75}
+.hatch{height:14px;background:repeating-linear-gradient(-45deg,var(--crimson) 0 4px,#fff 4px 8px)}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.ribbon .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="top">
+  <div class="speed"></div>
+  <div class="wrap">
+    <div class="kicker"><span>APEX // RACE STRATEGY LAB</span><span class="kflag"><span id="heroflag"></span>2026 SEASON</span></div>
+    <div class="hgrid">
+      <div>
+        <h1>APEX</h1>
+        <div class="tag">THE AI RACE STRATEGIST <b>//</b> BOX, OR STAY OUT?</div>
+        <p>APEX replays real Formula 1 races lap by lap and makes the pit-stop call a race engineer has to make in seconds. It simulates the rest of the race a thousand times for each option, picks the best one, then checks itself against what the real team did.</p>
+        <div class="cta"><a class="btn fill" href="#pitwall">▶ Try the pit wall</a><a class="btn" href="#how">How it works</a></div>
+      </div>
+      <div class="stage"><canvas id="car3d" aria-label="3D wireframe race car, drag to rotate"></canvas><span class="lab">3D MODEL · DRS ACTIVE</span><span class="hint">DRAG TO ROTATE ⟲</span><div class="fallback"><svg class="car" viewBox="0 0 600 190" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Line drawing of a race car">
+        <g opacity=".35" stroke-width="1"><path d="M0 160H600"/><path d="M130 30V160M470 30V160"/><path d="M130 38H470" stroke-dasharray="4 4"/>
+          <text x="262" y="32" fill="#fff" stroke="none" font-family="JetBrains Mono" font-size="10">WHEELBASE 3600 MM</text></g>
+        <path d="M8 144H76L82 136H22Z"/><path d="M22 136C60 128 110 118 170 112L238 102"/>
+        <path d="M238 102C262 88 300 76 338 76L420 80L478 84L522 94"/><path d="M266 96C276 76 312 68 336 78"/><path d="M262 90L300 72L342 74"/>
+        <path d="M330 76L344 52H384L398 80"/><path d="M96 142H524"/><path d="M232 132C300 130 376 122 432 110"/>
+        <path d="M506 48L564 44L566 62L510 66Z"/><path d="M548 46L552 122"/><path d="M522 66L512 114"/>
+        <g class="spin"><circle cx="470" cy="122" r="38"/><circle cx="470" cy="122" r="24"/><path d="M470 98V146M446 122H494"/></g>
+        <g class="spin"><circle cx="130" cy="126" r="34"/><circle cx="130" cy="126" r="22"/><path d="M130 104V148M108 126H152"/></g>
+        <g stroke-width="1" opacity=".85">
+          <path d="M344 52L380 20H420"/><text x="424" y="23" fill="#fff" stroke="none" font-family="JetBrains Mono" font-size="10">AIRBOX</text>
+          <path d="M300 72L270 28H220"/><text x="182" y="31" fill="#fff" stroke="none" font-family="JetBrains Mono" font-size="10">HALO</text>
+          <path d="M470 160L500 180H540"/><text x="544" y="183" fill="#fff" stroke="none" font-family="JetBrains Mono" font-size="10">TYRE AGE</text>
+        </g>
+      </svg></div></div>
+    </div>
+  </div>
+</header>
+<div class="ribbon"><div class="wrap">
+  <div><b>113,516</b><span>real laps in the dataset</span></div>
+  <div><b>117</b><span>races and sprints, 2023–2026</span></div>
+  <div><b>1,000</b><span>simulated finishes per call</span></div>
+  <div><b id="nraces">29</b><span>2026 races to replay</span></div>
+  <div><b>0</b><span>future laps shown to the AI</span></div>
+</div></div>
+<div class="hatch"></div>
+
+<!-- ============ PROJECT ============ -->
+<style>
+.sheet{background-image:linear-gradient(to right,#00000008 1px,transparent 1px),linear-gradient(to bottom,#00000008 1px,transparent 1px);background-size:28px 28px;position:relative}
+.sheet:before{content:"";position:absolute;left:max(8px,calc((100vw - 1240px)/2 - 18px));top:40px;bottom:40px;width:8px;background:repeating-linear-gradient(to bottom,var(--crimson) 0 22px,transparent 22px 36px)}
+.sec{padding:64px 0}
+.h2{display:flex;align-items:center;gap:16px;margin:0 0 26px;flex-wrap:wrap}
+.h2 h2{margin:0;font:400 clamp(34px,5vw,52px)/1.05 "Black Ops One";color:var(--crimson)}
+.chev{font-family:"Russo One";color:var(--crimson);font-size:34px;letter-spacing:-6px;transform:scaleY(1.2)}
+.chev span{display:inline-block;animation:chev 1.2s infinite}
+.chev span:nth-child(2){animation-delay:.12s}.chev span:nth-child(3){animation-delay:.24s}.chev span:nth-child(4){animation-delay:.36s}.chev span:nth-child(5){animation-delay:.48s}
+@keyframes chev{0%,100%{opacity:.25}40%{opacity:1}}
+.proj{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.proj .lead{font:400 clamp(30px,3.6vw,44px)/1.08 "Russo One";font-style:italic;margin:0 0 16px}
+.proj .lead em{color:var(--crimson);font-style:inherit}
+.proj p{margin:0 0 14px;max-width:62ch}
+.pillars{display:grid;gap:14px}
+.pill{display:grid;grid-template-columns:64px 1fr;gap:16px;background:#fff;border:2px solid var(--ink);padding:16px 18px;box-shadow:6px 6px 0 var(--crimson)}
+.pill svg{width:64px;height:64px}
+.pill h3{margin:0;font:900 18px "Titillium Web";letter-spacing:.06em;text-transform:uppercase}
+.pill p{margin:4px 0 0;font-size:16px;color:#333}
+.pill .k{font:700 13px "JetBrains Mono";color:var(--crimson)}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+</style>
+<main class="sheet">
+<section class="sec" id="project"><div class="wrap">
+  <div class="h2"><h2>THE PROJECT</h2><div class="chev"><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span></div></div>
+  <div class="proj">
+    <div>
+      <p class="lead">Every pit stop is a <em>20&#8209;second bet</em> made with half the information.</p>
+      <p>A stop costs about 20 to 30 seconds. Make it at the right moment and fresh tyres win back more than that, or a Safety Car makes it nearly free. Make it at the wrong moment and you come out in traffic and lose places you can't win back.</p>
+      <p>Teams decide this with huge simulation tools and a room full of strategists. APEX is a smaller, open version of that idea, built from public timing data. It learns how fast tyres wear, how much a stop costs and how often Safety Cars appear at each track, and then plays out the rest of the race from any lap.</p>
+      <p>The rule that makes it honest: <b>APEX only ever sees what a team could have known at that moment.</b> Its models come from earlier races, and in replay the future laps stay hidden until you choose to reveal them.</p>
+      <figure class="sketch rise" style="margin:26px 0 0"><svg  viewBox="0 0 600 190" fill="none" stroke="#9b2b2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Line drawing of a race car">
+        <g opacity=".35" stroke-width="1"><path d="M0 160H600"/><path d="M130 30V160M470 30V160"/><path d="M130 38H470" stroke-dasharray="4 4"/>
+          <text x="262" y="52" fill="#333" stroke="none" font-family="JetBrains Mono" font-size="10">WHEELBASE 3600 MM</text></g>
+        <path d="M8 144H76L82 136H22Z"/><path d="M22 136C60 128 110 118 170 112L238 102"/>
+        <path d="M238 102C262 88 300 76 338 76L420 80L478 84L522 94"/><path d="M266 96C276 76 312 68 336 78"/><path d="M262 90L300 72L342 74"/>
+        <path d="M330 76L344 52H384L398 80"/><path d="M96 142H524"/><path d="M232 132C300 130 376 122 432 110"/>
+        <path d="M506 48L564 44L566 62L510 66Z"/><path d="M548 46L552 122"/><path d="M522 66L512 114"/>
+        <g><circle cx="470" cy="122" r="38"/><circle cx="470" cy="122" r="24"/><path d="M470 98V146M446 122H494"/></g>
+        <g><circle cx="130" cy="126" r="34"/><circle cx="130" cy="126" r="22"/><path d="M130 104V148M108 126H152"/></g>
+        <g stroke-width="1" opacity=".85">
+          <path d="M344 52L380 20H420"/><text x="424" y="23" fill="#333" stroke="none" font-family="JetBrains Mono" font-size="10">AIRBOX</text>
+          <path d="M300 72L270 28H220"/><text x="182" y="31" fill="#333" stroke="none" font-family="JetBrains Mono" font-size="10">HALO</text>
+          <path d="M470 160L500 180H540"/><text x="544" y="183" fill="#333" stroke="none" font-family="JetBrains Mono" font-size="10">TYRE AGE</text>
+        </g>
+      </svg><figcaption>FIG. 1 — SIDE ELEVATION. Tyre age is the number APEX watches hardest.</figcaption></figure>
+    </div>
+    <div class="pillars">
+      <div class="pill rise tilt">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#9b2b2e" stroke-width="3"><rect x="6" y="10" width="52" height="44"/><path d="M6 22H58M6 34H58M6 46H58M22 10V54M40 10V54"/></svg>
+        <div><div class="k">LAYER 1</div><h3>Data pipeline</h3><p>Every lap of every race since 2023 from OpenF1: lap times, tyres, pit stops, flags, gaps and weather, cleaned into one table and cross-checked against a second source.</p></div>
+      </div>
+      <div class="pill rise tilt">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#9b2b2e" stroke-width="3"><path d="M6 54L20 30L32 40L46 14L58 24"/><circle cx="46" cy="14" r="4" fill="#9b2b2e"/><path d="M6 58H58"/></svg>
+        <div><div class="k">LAYER 2</div><h3>Race simulator</h3><p>Models for tyre wear, pit loss, Safety Car odds and overtaking, fitted for each track. It runs a whole race to the flag, with every rival making their own stops.</p></div>
+      </div>
+      <div class="pill rise tilt">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#9b2b2e" stroke-width="3"><circle cx="32" cy="32" r="24"/><path d="M32 32L46 20"/><path d="M14 32H18M46 32H50M32 14V18"/><circle cx="32" cy="32" r="3" fill="#9b2b2e"/></svg>
+        <div><div class="k">LAYER 3</div><h3>Pit-wall strategist</h3><p>Compares staying out with boxing for each tyre over 1,000 simulated finishes, makes the call, says it over the radio, and is graded against the real team.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<style>
+#how{background:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:18px 22px 18px 30px;border:2px solid var(--ink);margin-right:-2px;background:var(--paper)}
+.step:not(:last-child):after{content:"";position:absolute;right:-16px;top:50%;width:28px;height:28px;background:var(--crimson);transform:translateY(-50%) rotate(45deg);z-index:2;border:3px solid #fff}
+.step h3{margin:6px 0 6px;font:900 17px "Titillium Web";letter-spacing:.05em;text-transform:uppercase}
+.step p{margin:0;font-size:15px;color:#333}
+.step .badge{font:700 12px "JetBrains Mono";color:#fff;background:var(--ink);padding:2px 8px;display:inline-block}
+.step:last-child{background:var(--crimson);color:#fff}.step:last-child p{color:#fff}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.rule{border-left:4px solid var(--crimson);padding:4px 0 4px 14px}
+.rule b{display:block;font:900 15px "Titillium Web";letter-spacing:.06em;text-transform:uppercase}
+.rule span{font-size:15px;color:#333}
+@media(max-width:960px){.flow{grid-template-columns:1fr}.step{margin:0 0 -2px;padding-left:18px}.step:not(:last-child):after{right:auto;left:30px;top:auto;bottom:-16px;transform:rotate(45deg)}.rules{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="how"><div class="wrap">
+  <div class="h2"><h2>HOW IT WORKS</h2><div class="chev"><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span></div></div>
+  <div class="flow">
+    <div class="step rise"><span class="badge">OPENF1 + JOLPICA</span><h3>Collect</h3><p>Pull every race and sprint since 2023: laps, stints, pit stops, race control, gaps, weather.</p></div>
+    <div class="step rise"><span class="badge">113K ROWS</span><h3>Clean</h3><p>One row per driver per lap, with tyre age, Safety Car status and position at the line.</p></div>
+    <div class="step rise"><span class="badge">PER TRACK</span><h3>Learn</h3><p>Fit tyre wear, pit loss, Safety Car odds and overtaking difficulty from earlier races only.</p></div>
+    <div class="step rise"><span class="badge">×1,000</span><h3>Simulate</h3><p>Play the rest of the race to the flag for each option, with traffic and rival stops.</p></div>
+    <div class="step rise"><span class="badge">THE CALL</span><h3>Decide</h3><p>Pick the option with the best average finish, radio it, and grade it against the real team.</p></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>No peeking at the future</b><span>Each race's models are fitted only on sessions that started before it, so the AI never learns from the race it's judging.</span></div>
+    <div class="rule"><b>Fair comparisons</b><span>Every option runs on the same random Safety Cars and lap-time noise, so a difference between options comes from the decision itself.</span></div>
+    <div class="rule"><b>Each driver's own pace</b><span>Each driver's speed comes from their own clean laps so far in that race, corrected for fuel and tyre age.</span></div>
+  </div>
+  <figure class="sketch r rise" style="margin:34px auto 0;max-width:980px">
+<svg viewBox="0 0 900 230" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Sketch of a pit lane beside the track">
+  <path class="ink" stroke-width="3" d="M20 60H880"/><text x="22" y="46">RACING LINE ▸ ~300 KM/H</text>
+  <path class="ink" stroke-width="2" d="M120 64C170 120 200 140 260 140H640C700 140 730 120 780 64"/>
+  <path stroke="#333" stroke-width="1" stroke-dasharray="5 5" d="M260 160H640"/>
+  <text x="380" y="178">PIT LANE ▸ 80 KM/H LIMIT</text>
+  <circle class="ink" stroke-width="2" cx="290" cy="112" r="18"/><text x="282" y="116" style="font-weight:700;fill:#9b2b2e">80</text>
+  <rect class="ink" stroke-width="2" x="430" y="120" width="40" height="22"/><text x="436" y="135" style="font-weight:700">BOX</text>
+  <path stroke="#333" d="M450 120V96M450 96H520"/><text x="524" y="100">2–3 S STATIONARY</text>
+  <path stroke="#333" d="M120 64L100 30"/><text x="60" y="24">PIT ENTRY</text>
+  <path stroke="#333" d="M780 64L800 30"/><text x="770" y="24">PIT EXIT</text>
+  <path class="ink" stroke-width="1.5" d="M120 206H780M120 198V214M780 198V214"/>
+  <text x="300" y="224" style="fill:#9b2b2e;font-weight:700">TIME LOST VS STAYING OUT ≈ 20–30 S (PER TRACK)</text>
+  <path stroke="#333" stroke-dasharray="2 4" d="M600 60C620 40 660 40 680 60"/><text x="610" y="36">UNDERCUT?</text>
+</svg><figcaption>FIG. 2 — WHY A STOP COSTS TIME. APEX learns this loss for every track from real in-laps and out-laps.</figcaption></figure>
+</div></section>
+</main>
+
+<!-- ============ PIT WALL (simulator) ============ -->
+<style>
+#pitwall{background:
+  linear-gradient(90deg,#ffffff05 1px,transparent 1px) 0 0/40px 40px,
+  repeating-linear-gradient(45deg,#ffffff04 0 2px,transparent 2px 6px),
+  radial-gradient(ellipse at 50% -10%,#9b2b2e55,transparent 60%),var(--carbon);
+  color:#eee;padding:56px 0 64px;position:relative;border-top:6px solid var(--crimson)}
+#pitwall .h2 h2{color:#fff;text-shadow:0 0 18px #ff3b4780}
+#pitwall .chev{color:var(--glow)}
+.pwintro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;margin:-6px 0 26px}
+@media(max-width:860px){.pwintro{grid-template-columns:1fr}}
+.flagkey{display:flex;flex-wrap:wrap;gap:10px 18px}
+.flagkey div{display:flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono";color:#bbb}
+.flagkey b{color:#fff;display:block;font:900 12px "Titillium Web";letter-spacing:.1em}
+.trackflag{display:flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid #333;background:#0b0b0d}
+.trackflag>div>span{font:500 10px "JetBrains Mono";color:#888;letter-spacing:.12em;display:block}
+.trackflag b{font:900 14px "Titillium Web";letter-spacing:.1em}
+.console-top{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center;background:var(--panel);border:1px solid var(--edge);padding:18px 20px;box-shadow:0 0 0 1px #000,0 20px 40px #0008}
+select{font:700 17px "Titillium Web";padding:10px 40px 10px 14px;border:1px solid #444;background:#0b0b0d;color:#fff;appearance:none;border-radius:0;cursor:pointer;max-width:100%;min-height:44px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--glow) 50%),linear-gradient(135deg,var(--glow) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:500 12px "JetBrains Mono";letter-spacing:.04em;padding:5px 9px;border:1px solid #3a3a42;color:#bbb}
+.lapbox{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.lapnum{font:700 clamp(44px,6vw,72px)/.9 "JetBrains Mono";color:#fff;text-shadow:0 0 16px #ff3b4790;letter-spacing:-.02em}
+.lapnum small{font-size:.38em;color:#888}
+.lapnum .lb{font:400 14px "Black Ops One";color:var(--glow);display:block;letter-spacing:.2em;text-shadow:none}
+.ctl{display:flex;gap:8px}
+.ctl .btn{color:#fff;border-color:#444;background:#0b0b0d;min-width:48px;justify-content:center}
+.ctl .btn:hover{border-color:var(--glow);color:var(--glow)}
+.ctl .btn.red{background:var(--crimson);border-color:var(--crimson);color:#fff}
+input[type=range]{width:100%;accent-color:var(--glow);height:30px}
+.strip{display:flex;height:16px;background:#000;border:1px solid #333}
+.strip div{flex:1;border-right:1px solid #0006}
+.strip .g{background:#2b2b33}.strip .vsc{background:var(--vsc)}.strip .sc{background:var(--sc)}.strip .red{background:var(--glow)}
+.strip .fut{background:repeating-linear-gradient(-45deg,#1a1a1f 0 3px,#0e0e11 3px 6px)}
+.strip .now{background:#fff;box-shadow:0 0 10px #fff}
+.legend{display:flex;gap:14px;font:500 11px "JetBrains Mono";color:#888;margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.deck{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+@media(max-width:960px){.deck{grid-template-columns:1fr}.deck .tower{order:2}.console-top{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--edge);position:relative}
+.panel .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font:900 12px "Titillium Web";letter-spacing:.16em;border-bottom:1px solid var(--edge);color:#aaa}
+.panel .hd i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:8px;box-shadow:0 0 8px var(--ok);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.row{display:grid;grid-template-columns:26px 4px 46px minmax(0,1fr) 26px 30px;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-bottom:1px solid #1f1f25;cursor:pointer;font-size:15px;transition:background .15s}
+.row:hover{background:#1e1e25}
+.row.sel{background:linear-gradient(90deg,var(--crimson),#9b2b2e40);box-shadow:inset 3px 0 0 var(--glow)}
+.row .p{font:700 15px "JetBrains Mono";text-align:right;color:#ddd}
+.row .tc{height:18px}
+.row .cd{font-weight:900;letter-spacing:.04em}
+.row .gp{font:500 12px "JetBrains Mono";color:#999;text-align:right}
+.row.sel .gp,.row.sel .ag{color:#fff}
+.row .ag{font:500 11px "JetBrains Mono";color:#777}
+.ret{padding:8px 14px;font:500 11px "JetBrains Mono";color:#666}
+/* driver strip */
+.drv{display:grid;grid-template-columns:8px auto 1fr auto;gap:0 18px;align-items:center;padding:14px 18px 14px 0}
+.drv .bar{align-self:stretch}
+.drv .code{font:400 48px/1 "Russo One";font-style:italic;color:#fff}
+.drv .meta{font:500 13px "JetBrains Mono";color:#999;line-height:1.7}
+.drv .meta b{color:#fff}
+.drv .big-t{width:48px;height:48px;border-width:7px;font-size:18px}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--edge)}
+.gauge{padding:10px 14px;border-right:1px solid var(--edge)}
+.gauge:last-child{border:0}
+.gauge span{font:500 11px "JetBrains Mono";color:#888;letter-spacing:.08em}
+.gauge b{display:block;font:700 22px "JetBrains Mono";color:#fff}
+.gauge .wear{height:6px;background:#222;margin-top:6px}
+.gauge .wear div{height:100%;background:linear-gradient(90deg,var(--ok),var(--medium),var(--glow))}
+/* verdict */
+.verdict{margin-top:16px;padding:22px 24px;background:linear-gradient(110deg,var(--crimson) 0 70%,#6e1c1f);position:relative;overflow:hidden;border:1px solid #ff3b4760;box-shadow:0 0 40px #9b2b2e55}
+.verdict:after{content:"";position:absolute;right:0;top:0;bottom:0;width:110px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/22px 22px;-webkit-mask:linear-gradient(to right,transparent,#000 70%);mask:linear-gradient(to right,transparent,#000 70%)}
+.verdict .lbl{font:500 12px "JetBrains Mono";letter-spacing:.14em;opacity:.85}
+.verdict .call{font:400 clamp(40px,6vw,70px)/1 "Russo One";font-style:italic;margin:8px 0 6px;color:#fff;text-shadow:0 0 16px #fff9,4px 5px 0 #3d0d0f}
+.verdict{perspective:900px}
+.verdict .call{transform-origin:50% 100%}
+.verdict .call.flash{animation:flip .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.pitboard{position:absolute;right:130px;top:50%;width:118px;transform:translateY(-50%) rotateY(-14deg);background:#111;border:4px solid #2c2c2c;outline:2px solid #555;padding:6px 8px;font:700 22px/1.15 "JetBrains Mono";text-align:center;box-shadow:-10px 14px 24px #0008;z-index:1}
+.pitboard div:nth-child(1){color:#fff}.pitboard div:nth-child(2){color:#ffd12e}.pitboard div:nth-child(3){color:#7ddcff;font-size:17px}.pitboard div:nth-child(4){color:#fff;background:var(--crimson);margin:2px -8px -6px;padding:2px 0}
+.pitboard.swing{animation:swing .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes swing{from{transform:translateY(-50%) rotateY(-85deg)}to{transform:translateY(-50%) rotateY(-14deg)}}
+.pitboard:before{content:"";position:absolute;left:50%;top:100%;width:5px;height:60px;background:linear-gradient(90deg,#666,#bbb,#666)}
+@media(max-width:1100px){.pitboard{display:none}}
+.verdict .why{max-width:calc(100% - 290px);font-size:16px;color:#fff}
+.verdict.busy .call{opacity:.4}
+.progress{height:4px;background:#0004;margin-top:12px;overflow:hidden;max-width:calc(100% - 290px)}
+@media(max-width:1100px){.verdict .why,.progress{max-width:calc(100% - 120px)}}
+.progress div{height:100%;width:40%;background:repeating-linear-gradient(90deg,#fff 0 6px,#111 6px 12px);animation:prog 1s linear infinite}
+.verdict:not(.busy) .progress{visibility:hidden}
+@keyframes prog{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+/* option lanes */
+.lanes{margin-top:16px}
+.lane{display:grid;grid-template-columns:minmax(0,180px) 92px minmax(0,1fr) minmax(0,150px);gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--edge);position:relative}
+.lane:last-child{border:0}
+.lane.best{background:linear-gradient(90deg,#9b2b2e55,transparent 70%);box-shadow:inset 3px 0 0 var(--glow)}
+.lane.best .nm:after{content:"APEX PICK";font:900 10px "Titillium Web";letter-spacing:.12em;background:var(--glow);color:#fff;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.lane .nm{font:900 15px "Titillium Web";letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lane .avg{font:700 30px/1 "JetBrains Mono";color:#fff}
+.lane .avg small{display:block;font:500 10px "JetBrains Mono";color:#888;letter-spacing:.08em;margin-top:4px}
+.heat{display:flex;gap:2px;height:34px}
+.heat div{flex:1;background:#ff3b47;position:relative}
+.heat div.cur{outline:1px solid #fff;outline-offset:-1px}
+.heatax{display:flex;justify-content:space-between;font:500 10px "JetBrains Mono";color:#666;margin-top:3px}
+.lane .st{font:500 12px "JetBrains Mono";color:#999;line-height:1.6;display:grid;grid-template-columns:auto auto;column-gap:10px;justify-content:start}
+.lane .st b{color:#fff}
+@media(max-width:700px){.lane{grid-template-columns:minmax(0,1fr) auto}.lane .heatwrap{grid-column:1/-1}.lane .st{grid-column:1/-1}}
+/* radio + reveal + chart */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.radio{padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.wave{display:flex;gap:3px;align-items:center;height:34px}
+.wave i{width:4px;background:var(--glow);height:6px;border-radius:2px}
+.radio.on .wave i{animation:wave .45s infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.15s}.wave i:nth-child(6){animation-delay:.05s}
+@keyframes wave{to{height:30px}}
+.radio .txt{font-size:16px;font-style:italic;color:#eee}
+.radio .btn{grid-column:1/-1;color:#fff;border-color:var(--glow);justify-content:center}
+.radio .btn:hover{background:var(--crimson)}
+.reveal{padding:14px 16px}
+.reveal .btn{color:#fff;border-color:#555}
+.reveal .btn:hover{border-color:#fff}
+.reveal .rv{display:none;margin-top:12px;font-size:16px;color:#ddd}
+.reveal.open .rv{display:block}
+.tag{display:inline-block;padding:2px 10px;font:900 12px "Titillium Web";letter-spacing:.1em;margin-top:8px}
+.agree{background:var(--ok);color:#06210f}.disagree{background:var(--vsc);color:#111}
+#chart{width:100%;height:220px;display:block}
+.note{font:500 11px "JetBrains Mono";color:#777;padding:0 16px 12px}
+@media(max-width:700px){.verdict:after{width:40px}.verdict .why,.verdict .progress{max-width:calc(100% - 36px)}.verdict .lbl{padding-right:36px}}
+</style>
+<section id="pitwall">
+  <div class="wrap">
+    <div class="h2"><h2>THE PIT WALL</h2><div class="chev"><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span></div></div>
+    <div class="pwintro">
+      <div><p style="margin:0 0 16px;color:#bbb;max-width:62ch">Pick a race, move to any lap, and click a driver. APEX plays out the rest of the race 1,000 times for each choice. Use ← → to step laps and space to play.</p>
+      <div class="flagkey" id="flagkey"></div></div>
+      <figure class="sketch dark" style="margin:0;transform:rotate(1.2deg)">
+<svg viewBox="0 -30 420 200" fill="none" aria-label="Sketch of soft, medium and hard tyres">
+  <g transform="translate(70 78)"><circle r="56" stroke="#ddd" stroke-width="2"/><circle r="40" stroke="#e8002d" stroke-width="5"/><circle r="28" stroke="#777"/><circle r="6" stroke="#777"/></g>
+  <g transform="translate(210 78)"><circle r="56" stroke="#ddd" stroke-width="2"/><circle r="40" stroke="#ffd12e" stroke-width="5"/><circle r="28" stroke="#777"/><circle r="6" stroke="#777"/></g>
+  <g transform="translate(350 78)"><circle r="56" stroke="#ddd" stroke-width="2"/><circle r="40" stroke="#f2f2ee" stroke-width="5"/><circle r="28" stroke="#777"/><circle r="6" stroke="#777"/></g>
+  <text x="48" y="156">SOFT</text><text x="182" y="156">MEDIUM</text><text x="328" y="156">HARD</text>
+  <path stroke="#ff3b47" d="M30 -4H390M390 -4L380 -9M390 -4L380 1"/><text x="140" y="-14" style="fill:#ff3b47">LONGER LIFE ▸ LESS GRIP</text>
+</svg><figcaption>FIG. 3 — THE THREE DRY COMPOUNDS</figcaption></figure>
+    </div>
+
+    <div class="console-top">
+      <div class="lapbox">
+        <div class="lapnum"><span class="lb">LAP</span><span id="lapn">1</span><small>/<span id="lapt">1</span></small></div>
+        <div class="ctl">
+          <button class="btn" id="prev" aria-label="Previous lap">◀</button>
+          <button class="btn red" id="play">▶ PLAY</button>
+          <button class="btn" id="next" aria-label="Next lap">▶</button>
+        </div>
+        <div class="trackflag"><span id="flagbig"></span><div><span>TRACK STATUS</span><b id="flagtxt">GREEN FLAG</b></div></div>
+      </div>
+      <div>
+        <select id="race" aria-label="Choose a race"></select>
+        <div class="chips"><span class="chip" id="rinfo"></span><span class="chip" id="pinfo"></span><span class="chip" id="tinfo"></span></div>
+      </div>
+      <div style="grid-column:1/-1">
+        <input type="range" id="lap" min="2" max="50" value="10" aria-label="Lap">
+        <div class="strip" id="strip"></div>
+        <div class="legend"><span><i style="background:#2b2b33"></i>Green</span><span><i style="background:var(--vsc)"></i>VSC</span><span><i style="background:var(--sc)"></i>Safety Car</span><span><i style="background:var(--glow)"></i>Red flag</span><span><i style="background:#fff"></i>This lap</span><span><i style="background:repeating-linear-gradient(-45deg,#333 0 2px,#111 2px 4px)"></i>Not raced yet, hidden from APEX</span></div>
+      </div>
+    </div>
+
+    <div class="deck">
+      <div class="panel tower">
+        <div class="hd"><span><i></i>TIMING</span><span style="display:flex;align-items:center;gap:8px"><span id="towerflag"></span><span id="tstat" class="mono">GREEN</span></span></div>
+        <div id="tower"></div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="drv" id="driver"></div>
+          <div class="gauges" id="gauges"></div>
+        </div>
+        <div class="verdict" id="verdictBox">
+          <div class="lbl">PIT WALL CALL // 1,000 SIMULATED FINISHES PER OPTION</div>
+          <div class="call" id="verdict">—</div>
+          <div class="why" id="why"></div>
+          <div class="progress"><div></div></div>
+          <div class="pitboard" id="pitboard" aria-label="Pit board"></div>
+        </div>
+        <div class="panel lanes" id="opts"></div>
+        <div class="two">
+          <div class="panel radio" id="radio">
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="txt" id="radiotxt">—</div>
+            <button class="btn" id="speak">▶ Play team radio</button>
+          </div>
+          <div class="panel reveal" id="reveal">
+            <button class="btn" id="rvbtn">Reveal what the real team did</button>
+            <div class="rv" id="rv"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="hd"><span id="charth">LAP TIMES</span><span class="mono" id="chartkey"></span></div>
+      <svg id="chart" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-label="Lap time chart"></svg>
+      <div class="note">Lap times so far, coloured by tyre. Dashed lines are pit stops, yellow bands are Safety Car laps. Laps not yet raced are never shown.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<style>
+.res{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.res h3{margin:0 0 6px;font:900 18px "Titillium Web";letter-spacing:.06em;text-transform:uppercase}
+.res p{margin:0 0 14px;font-size:16px;color:#333}
+.bars .r{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:6px 0}
+.bars .lbl{font:700 13px "JetBrains Mono"}
+.bars .b{height:16px;background:var(--crimson)}
+.bars .b.h{background:#b9b2a7}
+.bars .v{font:700 13px "JetBrains Mono"}
+.bars .grp{margin-bottom:12px;padding-bottom:6px;border-bottom:1px dashed #cfc7bb}
+.key{display:flex;gap:16px;font:500 12px "JetBrains Mono";color:var(--mute);margin-bottom:8px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+.big{background:#111;color:#fff;padding:14px 16px;border-top:5px solid var(--crimson)}
+.big b{display:block;font:400 clamp(34px,4vw,46px)/1 "Black Ops One"}
+.big span{font-size:14px;color:#ccc}
+.honest{background:#fff;border:2px dashed var(--crimson);padding:14px 18px;font-size:16px;margin-top:8px}
+.honest b{color:var(--crimson)}
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+</style>
+<main class="sheet">
+<section class="sec" id="results"><div class="wrap">
+  <div class="h2"><h2>DOES IT WORK?</h2><div class="chev"><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span></div></div>
+  <p style="font:400 clamp(22px,2.6vw,30px)/1.2 'Russo One';font-style:italic;max-width:30ch;margin:0 0 28px" id="headline">APEX agrees with real pit walls about two times in three, and predicts finishes best in the first half of a race.</p>
+  <div class="res">
+    <div>
+      <h3>Pit calls vs the real teams</h3>
+      <p>Every green-flag pit stop in the dry 2026 Grands Prix, replayed from the lap before. On top, a random lap per driver where the team stayed out.</p>
+      <div class="bigs" id="bigs"></div>
+      <div class="honest" id="tyrenote"></div>
+    </div>
+    <div>
+      <h3>Finishing-position error</h3>
+      <p>Average places off the real result, predicted from different points in the race. Lower is better. Compared with simply assuming nobody changes position.</p>
+      <div class="key"><span><i style="background:var(--crimson)"></i>APEX simulator</span><span><i style="background:#b9b2a7"></i>Everyone holds position</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="honest" id="barnote"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ TECH ============ -->
+<style>
+#tech{border-top:2px solid var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tcard{background:#fff;border:2px solid var(--ink);padding:18px}
+.tcard h3{margin:0 0 10px;font:900 17px "Titillium Web";letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid var(--crimson);padding-bottom:6px}
+.tcard ul{margin:0;padding-left:18px;font-size:16px}
+.tcard li{margin:4px 0}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font:700 13px "JetBrains Mono";border:2px solid var(--ink);padding:4px 10px;background:var(--paper)}
+.stack span.r{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="tech"><div class="wrap">
+  <div class="h2"><h2>DATA &amp; TECH</h2><div class="chev"><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span><span>&gt;</span></div></div>
+  <div class="tgrid">
+    <div class="tcard rise tilt"><h3>Built with</h3>
+      <div class="stack"><span class="r">Python</span><span>pandas</span><span>NumPy</span><span>Parquet</span><span class="r">OpenF1 API</span><span>Jolpica API</span><span class="r">JavaScript</span><span>Monte Carlo</span><span>Web Speech</span><span>SVG</span><span>pytest</span></div>
+      <ul style="margin-top:14px"><li>117 sessions, 113,516 laps, 2023–2026</li><li>Pit stops match a second source in 84 of 92 races</li><li>Under 0.4% of laps missing a lap time</li></ul>
+    </div>
+    <div class="tcard rise tilt"><h3>What the model learns</h3>
+      <ul><li><b>Tyre wear</b> per compound, from fuel-corrected lap times</li><li><b>Pit loss</b> per track, which matches measured pit-lane times</li><li><b>Safety Car and VSC odds</b> per lap</li><li><b>Overtaking difficulty</b> from real on-track passes</li><li><b>Typical stint length</b> for rivals' stop timing</li></ul>
+    </div>
+    <div class="tcard rise tilt"><h3>Known limits</h3>
+      <ul><li>Fuel effect is a fixed 0.055 s per lap</li><li>Rivals pit by a simple rule, not their real plan</li><li>Tyre choice when boxing is the weakest part</li><li>No fresh-tyre boost at Safety Car restarts yet</li><li>New tracks borrow from recent races elsewhere</li></ul>
+    </div>
+  </div>
+  <figure class="sketch rise" style="margin:34px auto 0;max-width:760px">
+<svg viewBox="0 0 700 220" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Sketch of a rear wing with DRS open and closed">
+  <path class="ink" stroke-width="3" d="M150 150C230 120 330 110 420 118C380 132 280 146 150 150Z"/>
+  <path class="ink" stroke-width="3" d="M400 96C440 84 490 80 540 84C510 96 460 104 400 106Z"/>
+  <path stroke="#333" stroke-width="2" stroke-dasharray="6 5" d="M405 70C440 46 480 32 520 26C512 40 470 62 410 82Z"/>
+  <path stroke="#333" d="M560 50L620 50"/><text x="560" y="44">DRS OPEN (DASHED)</text>
+  <path stroke="#333" d="M545 88L620 110"/><text x="560" y="126">FLAP, CLOSED</text>
+  <path stroke="#333" d="M200 154L170 196"/><text x="110" y="210">MAIN PLANE</text>
+  <g stroke="#9b2b2e" stroke-width="1.5"><path d="M20 110H130M120 104L130 110L120 116"/><path d="M20 140H130M120 134L130 140L120 146"/><path d="M20 80H130M120 74L130 80L120 86"/></g>
+  <text x="20" y="66">AIRFLOW</text>
+  <path stroke="#333" stroke-width="1" d="M300 118V200M290 200H310"/><text x="318" y="196">PYLON</text>
+</svg><figcaption>FIG. 4 — REAR WING. Opening DRS cuts drag to help a faster car pass; APEX's overtaking model stands in for this.</figcaption></figure>
+</div></section>
+</main>
+
+<style>
+footer{background:#111;color:#bbb;border-top:6px solid var(--crimson)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;padding-bottom:28px;font-size:15px}
+footer b{color:#fff;font:400 20px "Russo One";font-style:italic}
+</style>
+<footer><div class="wrap">
+  <div style="display:flex;align-items:center;gap:12px"><span id="footflag"></span><span><b>APEX</b> &nbsp;·&nbsp; An AI race strategist built on public F1 timing data</span></div>
+  <div>Data: OpenF1 and Jolpica · Not affiliated with Formula 1 or any team</div>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="backtest.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="sim.js"></script>
+<script src="hero3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
