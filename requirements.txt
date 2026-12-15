@@ -1,5 +1,7 @@
 pandas>=2.2
 pyarrow>=15
-numpy
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
 requests
 pytest

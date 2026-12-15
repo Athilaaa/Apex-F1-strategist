@@ -59,11 +59,14 @@ def track_status_periods(rc: pd.DataFrame, laps: pd.DataFrame) -> pd.DataFrame:
     lap_end = laps.groupby("lap_number")["date_start"].min().shift(-1)
     session_end = (laps["date_start"] + pd.to_timedelta(laps["lap_duration"].fillna(0), "s")).max()
 
+    race_start = laps["date_start"].min()
     periods, open_ = [], {}
     for (_, row), m in zip(rc.iterrows(), msg):
         t = row["date"]
         vsc = "VSC" in m or "VIRTUAL" in m
-        if "DEPLOYED" in m:
+        if t < race_start:
+            continue  # formation lap / pre-race messages
+        if "DEPLOYED" in m and (vsc or "SAFETY CAR" in m):   # not "MEDICAL CAR / RECOVERY VEHICLE DEPLOYED"
             kind = "VSC" if vsc else "SC"
             open_.setdefault(kind, t)
         elif vsc and "ENDING" in m and "VSC" in open_:
@@ -78,9 +81,37 @@ def track_status_periods(rc: pd.DataFrame, laps: pd.DataFrame) -> pd.DataFrame:
             open_.setdefault("RED", t)
         elif row.get("flag") == "GREEN" and "RED" in open_:
             periods.append((open_.pop("RED"), t, "RED"))
-    for kind, t in open_.items():  # never closed -> runs to the end of the session
+    for kind, t in open_.items():  # never closed -> runs to the end of the session (trimmed below)
         periods.append((t, session_end, kind))
-    return pd.DataFrame(periods, columns=["start", "end", "status"])
+    return _check_with_timing(pd.DataFrame(periods, columns=["start", "end", "status"]), laps)
+
+
+def _check_with_timing(periods: pd.DataFrame, laps: pd.DataFrame) -> pd.DataFrame:
+    """Race-control feeds sometimes miss the 'in this lap' / restart message (often around a red
+    flag). Back the messages up with the leader's lap times:
+      - a Safety Car ends once the leader laps at racing pace for two laps in a row;
+      - a leader lap over 2.5x normal means the race was stopped -> RED for that lap."""
+    starts = laps.groupby("lap_number")["date_start"].min().dropna().sort_index()
+    lead = pd.DataFrame({"start": starts, "end": starts.shift(-1)}).dropna()
+    lead["dur"] = (lead.end - lead.start).dt.total_seconds()
+    if len(lead) < 5:
+        return periods
+    med = lead.dur[lead.index > 1].median()
+    fast = lead.dur < 1.12 * med
+    out = []
+    for p in periods.itertuples():
+        end = p.end
+        if p.status == "SC":
+            after = lead[lead.start > p.start + pd.Timedelta(seconds=60)]
+            for i in range(len(after) - 1):
+                if fast.loc[after.index[i]] and fast.loc[after.index[i + 1]]:
+                    end = min(end, after.start.iloc[i])
+                    break
+        out.append((p.start, end, p.status))
+    for lap, r in lead[lead.dur > 2.5 * med].iterrows():
+        if lap > 1:
+            out.append((r.start, r.end, "RED"))
+    return pd.DataFrame(out, columns=["start", "end", "status"])
 
 
 def label_laps(laps: pd.DataFrame, periods: pd.DataFrame) -> pd.Series:

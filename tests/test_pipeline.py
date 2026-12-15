@@ -59,3 +59,27 @@ def test_vsc_and_sc_labels():
     assert car1[1] == "GREEN"
     assert car1[2] == "VSC"
     assert car1[4] == "SC"
+
+
+def test_medical_car_is_not_a_safety_car():
+    laps = toy_laps()
+    rc = pd.DataFrame([{"date": "2026-07-05T14:02:00Z", "message": "MEDICAL CAR DEPLOYED", "flag": None, "lap_number": 2}])
+    assert track_status_periods(rc, laps).empty or "SC" not in set(track_status_periods(rc, laps).status)
+
+
+def test_safety_car_without_end_message_is_closed_by_lap_times():
+    """Feed misses 'SAFETY CAR IN THIS LAP': the period must end when racing pace returns."""
+    rows = []
+    for lap in range(1, 13):
+        slow = 4 <= lap <= 6                      # SC laps
+        dur = 130.0 if slow else 90.0
+        start = T0 + pd.Timedelta(seconds=sum(130.0 if 4 <= x <= 6 else 90.0 for x in range(1, lap)))
+        rows.append({"session_key": 1, "driver_number": 1, "lap_number": lap, "date_start": start,
+                     "lap_duration": dur, "lap_end_time": start + pd.Timedelta(seconds=dur), "position": 1})
+    laps = pd.DataFrame(rows)
+    sc_time = laps.loc[laps.lap_number == 4, "date_start"].iloc[0] + pd.Timedelta(seconds=5)
+    rc = pd.DataFrame([{"date": sc_time.isoformat(), "message": "SAFETY CAR DEPLOYED", "flag": None, "lap_number": 4}])
+    status = label_laps(laps, track_status_periods(rc, laps))
+    by_lap = dict(zip(laps.lap_number, status))
+    assert by_lap[5] == "SC"
+    assert by_lap[10] == "GREEN" and by_lap[12] == "GREEN"

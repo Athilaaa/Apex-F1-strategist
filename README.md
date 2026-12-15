@@ -1,126 +1,184 @@
-# APEX: AI race strategist (data pipeline)
+# APEX: AI F1 Race Strategist
 
-Stage 1 of APEX: a clean, leak-free lap table for every F1 Race and Sprint from 2023 onward,
-plus a replay mode that streams a past race lap by lap as if it were live.
+**Box, or stay out?** APEX replays real Formula 1 races lap by lap and makes the pit-stop call a race
+engineer has to make in seconds. It simulates the rest of the race thousands of times for every option,
+picks the best one, and is then graded against the call the real team made.
+
+**Live site:** the replay console, live track map, decision audit and evaluation run in the browser
+(GitHub Pages, from `web/`).
+
+![Strategy ranking](reports/figures/team_ranking.png)
+
+## Headline results (2026 season, 19 dry Grands Prix)
+
+| Question | Answer |
+|---|---|
+| Can it reproduce a real race, given the real stops and Safety Cars? | Rank correlation **ρ = 0.89** with the real finishing order |
+| Does it beat "nobody changes position"? | **1.58 vs 1.74** places of error; better at 25%, 50% and 75% race distance |
+| Are its odds honest? | Podium Brier score **12% better** than a position-only baseline |
+| Did the 2026 rule change break it? | No. Frozen on 2023–25 data it scores **1.58** on 2026 (1.78 in 2025) |
+| How good were the teams' calls? | 774 calls audited; **60%** matched APEX's best option; average **0.26** places lost per call |
+| Strategy or luck? | Luck swung finishes by **±2.3 places** (SD), about 9× the cost of strategy calls |
+
+The full report is `reports/eval.json` and every graded call is in `reports/decision_audit.csv`.
+
+## Architecture
+
+```
+OpenF1 API ──► scripts/build_dataset.py ──► data/processed/laps.parquet   (113,516 laps, 2023–2026)
+                  apex/build.py                one row per driver per lap: tyres, pits, SC/VSC/red,
+                  (cleaning, track status,     gaps, positions, weather. No future leaks.
+                   cross-check vs Jolpica)
+                                   │
+                    apex/model.py  ▼  per-race parameters fitted ONLY from earlier sessions
+                                   │  (tyre wear, compound gaps, stint length, pit loss, SC odds, overtaking)
+                                   │
+         ┌─────────────────────────┴──────────────────────────┐
+         ▼                                                    ▼
+  apex/sim.py  NumPy engine                             web/sim.js  browser engine
+  all simulated races at once                           same model, runs on the visitor's device
+  (sims × cars arrays), ablation switches,              ◄── tested to agree (tests/test_sim.py)
+  scripted real-strategy mode
+         │
+         ▼
+  apex/evaluate.py  decision audit · reproduction · calibration · ablations · rule change
+         │
+         ├──► reports/eval.json, decision_audit.csv, figures/*.png
+         └──► web/eval.js  ──►  web/index.html  (pit wall, track map, audit, evidence)
+```
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
-python scripts/build_dataset.py --session 11326   # one race (2026 British GP), ~15 s
-python scripts/build_dataset.py                   # all of 2023-2026, ~30 min the first time
-python -m pytest -q
+python -m apex build                       # download + clean every race since 2023 (OpenF1), ~30 min first time
+python scripts/fetch_tracks.py             # circuit outlines from real car-position data
+python -m apex export                      # fit models, write web/data.js
+python -m apex evaluate                    # audit + evaluation (~7 min) -> reports/, web/eval.js
+python -m apex call 11326 47 NOR           # one pit-wall call from the terminal
+python -m pytest -q                        # tests (also run on GitHub Actions)
 ```
 
-Raw API responses are cached in `data/raw/`, so re-runs only fetch new races.
+Then open `web/index.html`, or push and let `.github/workflows/pages.yml` publish it.
 
-## Outputs (`data/processed/`)
-
-| File | What |
-|---|---|
-| `laps.parquet` | One row per driver per lap |
-| `sessions.parquet` | One row per Race / Sprint |
-| `pit_stops.parquet` | Every pit stop (pit-lane time and stationary time) |
-| `data_report.csv` | Quality checks per session, including OpenF1 vs Jolpica pit-stop counts |
-
-### `laps.parquet` columns
-
-| Group | Columns | Source |
-|---|---|---|
-| Timing | `lap_duration`, `duration_sector_1..3`, `i1_speed`, `i2_speed`, `st_speed`, `date_start`, `lap_end_time` | OpenF1 `/laps` |
-| Tyres | `compound`, `stint_number`, `tyre_age` | OpenF1 `/stints` |
-| Pits | `pit_in` (lap the car entered the pits), `is_pit_out_lap`, `pit_lane_s`, `pit_stop_s` | OpenF1 `/pit` |
-| Track status | `track_status` (GREEN / VSC / SC / RED), `sc_any` | OpenF1 `/race_control`, matched by time |
-| Race order | `position`, `gap_to_leader_s`, `interval_s` (gap to car ahead), `laps_down` | OpenF1 `/position`, `/intervals` at lap end |
-| Weather | `air_temp`, `track_temp`, `humidity`, `rainfall`, `wind_speed` | OpenF1 `/weather` at lap start |
-| Context | `driver`, `team`, `year`, `session_name`, `circuit`, `country`, `race_laps` | OpenF1 `/drivers`, `/sessions` |
-
-## Replay mode
-
-```python
-import pandas as pd
-from apex.replay import RaceReplay
-
-laps = pd.read_parquet("data/processed/laps.parquet")
-race = RaceReplay(laps, session_key=11326)
-for lap, state in race:          # state = one row per driver, latest completed lap
-    ...                          # the strategist decides here
+```
+$ python -m apex call 11326 47 NOR
+2026 United Kingdom lap 47/52: NOR P4 on medium (13 laps)
+  STAY OUT         avg P4.00  podium 0%  points 100%
+  BOX -> SOFT      avg P5.29  podium 0%  points 100%
+  ...
+CALL: STAY OUT
 ```
 
-At lap N the replay shows only laps that had finished when the leader completed lap N.
-A slower car's lap stays hidden until that car crosses the line. Tests check this.
+## 1. Data pipeline
 
-## Design decisions
+Every Race and Sprint since 2023 from OpenF1: laps, stints, pit stops, race control, positions, gaps and
+weather, joined into one row per driver per lap. Raw responses are cached in `data/raw/` so re-runs only
+fetch new races.
 
-- **OpenF1 instead of FastF1.** F1's live-timing feed, which FastF1 reads, now requires an
-  F1 account login. OpenF1 has the same timing, tyre, pit, race-control and weather data
-  for 2023 onward, free and without a login. FastF1 can still be used for car telemetry by
-  setting `F1_USERNAME` and `F1_PASSWORD` on your own machine.
-- **No future leaks.** Stint end laps are never copied onto lap rows, because they reveal
-  when a driver will pit. Known small leak: `race_laps` is the laps completed, which equals the
-  scheduled distance except in races shortened by a red flag.
-- **Track status by time, not lap number.** Race-control messages are timed, so a lapped car
-  gets the SC flag on the lap it was actually driving when the SC came out. A lap that overlaps
-  a period at all is labelled with it.
-- **Metadata fixes** live in `apex/build.py: SESSION_FIXES` (e.g. Kuala Lumpur 2026 listed as Bahrain).
+- **No future leaks.** Stint end laps are never copied onto lap rows, since they reveal when a car will pit.
+- **Track status by time.** Race-control messages are matched to laps by timestamp, so a lapped car gets
+  the Safety Car flag on the lap it was actually driving.
+- **Safety Car detection is checked against lap times.** The race-control feed sometimes misses the "in
+  this lap" or restart message, usually around a red flag. A Safety Car period now ends when the leader
+  laps at racing pace for two laps, and a leader lap over 2.5× normal is marked as a stoppage. This fixed
+  four 2026 races (Australia, Italy, Monaco, Mexico). In one of them, a "MEDICAL CAR DEPLOYED" message
+  had been read as a Safety Car for the whole race.
+- **Cross-checked.** Pit-stop counts match Jolpica in 84 of 92 Grands Prix. For six early-2023 races with
+  no OpenF1 pit data, pit laps are inferred from tyre stints.
 
-## Dataset status (built 2026-12-15)
+## 2. Race models (`apex/model.py`)
 
-- **117 sessions** (93 Grands Prix + 24 sprints), **113,516 lap rows**, 2023 Bahrain to 2026 Abu Dhabi.
-- Missing: lap time 0.37%, compound 0.26%, position 0.39% (mostly lap 1 and retirements).
-- Pit stops: OpenF1 matches Jolpica exactly in 84 of 92 Grands Prix that Jolpica covers.
-  - OpenF1 has no `/pit` data for six early-2023 races. There, `pit_in` is inferred from tyre
-    stints (`pit_source = "stints"`): exact for Bahrain, Saudi Arabia, Azerbaijan and Miami;
-    short for Australia (57 vs 65) and Monaco (34 vs 37), because tyre changes under red flags
-    don't start a new stint. No pit-lane or stationary times for these races.
-  - 2026 Australia (26 vs 32) and 2026 Mexico (67 vs 58) disagree between sources; check before
-    using them for pit-loss models.
-- Red flags detected in 8 sessions (e.g. 2023 Australia, 2024 Monaco).
-
-## Stage 2: simulator and web app
-
-```bash
-python scripts/export_web.py          # fits the models, writes web/data.js (2026 season)
-# then open web/index.html in a browser
-```
-
-**Models** (`apex/model.py`), fitted per race from **earlier sessions only** (past years at the
-same track plus that weekend's sprint; recent races when the track is new):
+Fitted per race from **earlier sessions only**: past years at the same track plus that weekend's sprint,
+or recent races when the track is new.
 
 | Parameter | How |
 |---|---|
-| Tyre wear per compound | Slope of fuel-corrected lap time vs tyre age, per stint (6+ clean green laps) |
-| Compound pace gap | Stint intercepts, shrunk toward defaults and kept in order soft < medium < hard |
+| Tyre wear per compound | Slope of fuel-corrected lap time vs tyre age, per stint |
+| Compound pace gap | Stint intercepts, shrunk toward defaults, kept in order soft < medium < hard |
 | Typical stint length | 80th percentile of stints that ended in a stop |
-| Pit loss | In-lap + out-lap minus two normal laps (agrees with measured pit-lane times) |
+| Pit loss | In-lap + out-lap minus two normal laps (matches measured pit-lane times) |
 | SC / VSC chance per lap | Deployments / racing laps |
-| Overtaking difficulty | On-track passes per lap, turned into the pace gain needed to pass |
-| Fuel effect | Fixed 0.055 s/lap (cannot be separated from tyre wear inside one stint) |
+| Overtaking difficulty | On-track passes per lap → pace edge needed to pass |
+| Pace uncertainty | 0.40 s/lap, **tuned on 2025 only** (lowest Brier), then frozen |
 
-**Simulator** (`web/sim.js`, runs in the browser and in Node): from the replay state at lap N it
-runs 1,000 race finishes for each option (stay out, box for soft / medium / hard). Each car's pace
-comes from its own clean laps so far. Rivals pit with a simple policy (stint length, the two-compound
-rule, cheap stops under SC/VSC). Cars within 1 s need a pace edge to pass. All options share the same
-random Safety Cars and lap noise, so the comparison reflects the decision, not luck.
+## 3. The engine (`apex/sim.py`, `web/sim.js`)
 
-**Backtest** (`node scripts/backtest.js`, writes `web/backtest.js`), 19 dry 2026 Grands Prix:
+From the replay state at any lap, it races every car to the flag:
+- each car's pace comes from its own clean laps so far in that race;
+- tyre wear, compound gaps and a tyre "cliff" after long stints;
+- rivals pit by a policy (stint length, the two-compound rule, cheap stops under SC/VSC);
+- a car within a second needs a pace edge to pass;
+- random Safety Cars and VSCs bunch the field.
 
-| Check | Result |
+Every option runs on the **same random Safety Cars and lap noise** (common random numbers), so a
+difference between options reflects the decision itself. The NumPy engine runs all simulated races as
+arrays and evaluates 4,000 races per option in 1–3 seconds. Ablation switches: `sc`, `traffic`, `tyres`,
+`pace`, `rivals`. A scripted mode replays the teams' real stops.
+
+## 4. Evaluation (`apex/evaluate.py`)
+
+| Test | Result (2026) |
 |---|---|
-| Real green-flag pit stops where APEX also said box | 63% of 362 |
-| Laps the team stayed out where APEX agreed | 73% of 353 |
-| Shared box calls with the same tyre | 31% |
-| Finish error at 20 / 40 / 60 / 80% distance (places) | 2.07 / 1.86 / 1.66 / 1.19 |
-| Same, "everyone holds position" | 2.26 / 2.18 / 1.51 / 1.01 |
+| **Reproduction**: real stops + real Safety Cars → finishing order | ρ = 0.89, 1.63 places error |
+| **Finish prediction** at 25 / 50 / 75% distance | 1.91 / 1.72 / 1.12 vs 2.30 / 1.78 / 1.13 hold-position |
+| **Calibration**: Brier, podium | 0.068 vs 0.077 baseline (skill +12%) |
+| **Calibration**: Brier, points | 0.089 vs 0.091 baseline (skill +2%) |
+| **Rule change**: model frozen on 2023–25 | 1.58 places on 2026 (same as rolling); 1.78 on 2025 |
 
-APEX beats the simple guess in the first half of a race and loses to it late on. Tyre choice is the weakest part.
+![Reliability](reports/figures/reliability.png)
 
-**Web app** (`web/index.html`): a project page with sections for the project, how it works, the pit-wall console, backtest results and data & tech. The console has a race picker, lap-by-lap replay (future laps are hidden), timing
-tower, the APEX call with finish-position odds per option, a spoken pit-wall radio message, a lap-time
-chart, and a "reveal" that shows what the real team did and whether APEX agreed.
+**Ablations** (finish error, places; full model 1.58):
 
-## Next stage
+| Switched off | Error | Reading |
+|---|---|---|
+| Rival pit stops | **2.24** | By far the most important part |
+| Driver pace | 1.73 | Per-driver pace matters |
+| Tyre wear | 1.68 | Matters for prediction, but the reproduction test is *better* without it (1.50): the wear model is the next thing to improve |
+| Traffic | 1.59 | Small effect |
+| Safety Cars | 1.58 | No effect on these averages; it matters for individual calls under SC |
 
-- Grade every real pit call of 2026 against APEX (agreement rate, positions gained or lost).
-- LLM race engineer on top of the simulator: answers free-form questions ("what if Russell pits?").
-- Fresh-tyre restart advantage after Safety Cars; tyre cliffs per circuit.
+![Ablations](reports/figures/ablations.png)
+
+**Rule change.** Tyre wear went up in 2026 (soft 0.042 → 0.064 s/lap of age vs 2025), yet a model
+frozen on old-rules data works just as well, because each driver's pace is measured live inside the race.
+
+![Rule change](reports/figures/rule_change.png)
+
+## 5. Decision audit
+
+Every green-flag pit stop of the 2026 dry Grands Prix (376), plus one random lap per driver where the team
+stayed out (398), replayed from the lap the call was made:
+
+- **Regret** = E[finish | team's call] − E[finish | APEX's best call]: decision quality.
+- **Luck** = real finish − E[finish | team's call]: what fortune added.
+
+APEX agreed with 63% of real stops and 79% of stay-outs, and picked the same tyre in 32% of shared box
+calls. The tyre choice is its weakest part.
+
+![Decision vs luck](reports/figures/audit_scatter.png)
+
+**Caveat:** teams are graded against APEX's own model, not the truth. They also know things public data
+doesn't show (tyre temperatures, fuel, damage, punctures), which explains some "costly" calls, such as a
+late Monaco stop on 6-lap-old tyres.
+
+## Repository
+
+```
+apex/        build.py  openf1.py  model.py  races.py  sim.py  evaluate.py  figures.py  replay.py  __main__.py
+scripts/     build_dataset.py  export_web.py  fetch_tracks.py  backtest.js
+tests/       test_pipeline.py (pipeline rules, SC detection)  test_sim.py (engine, Python ⇄ JS agreement)
+web/         index.html  app.js  sim.js  evidence.js  hero3d.js  data.js  eval.js
+reports/     eval.json  decision_audit.csv  figures/
+data/        processed/ (committed)  tracks.json  raw/ (cache, git-ignored)
+```
+
+## Next steps
+
+- Better tyre model (the ablation shows it hurts reproduction): per-team wear, non-linear cliffs.
+- Fresh-tyre advantage at Safety Car restarts.
+- Hidden battery state for 2026 (energy deployment) estimated from speed traces.
+- An LLM race engineer that answers free-form questions by calling the engine as a tool.
+
+Data: [OpenF1](https://openf1.org) and [Jolpica](https://github.com/jolpica/jolpica-f1).
+Not affiliated with Formula 1 or any team.

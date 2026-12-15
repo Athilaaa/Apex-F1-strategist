@@ -125,7 +125,7 @@
       if (snap.status === S.SC || snap.status === S.VSC) for (let k = 0; k <= Math.min(first + (snap.status === S.SC ? 1 : 0), nl - 1); k++) sc[k] = snap.status;
       const noise = [], polU = [], paceOff = [], tgt = [], passU = [];
       for (let i = 0; i < n; i++) {
-        paceOff.push(gauss(rng) * (cars[i].nEst >= 5 ? 0.12 : 0.3));
+        paceOff.push(gauss(rng) * (cars[i].nEst >= 5 ? 0.4 : 0.55)); // tuned on 2025 (apex/sim.py PACE_SD)
         tgt.push(0.85 + 0.3 * rng());
         const a = [], b = [], c = [];
         for (let k = 0; k < nl; k++) { a.push(gauss(rng) * 0.35); b.push(rng()); c.push(rng()); }

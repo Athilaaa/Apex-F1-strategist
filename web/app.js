@@ -1,6 +1,6 @@
 /* APEX site: pit-wall console (replay, timing, call, radio, reveal, chart) + results section. */
 {
-  const D = window.APEX_DATA, Sim = window.APEXSim, BT = window.APEX_BACKTEST;
+  const D = window.APEX_DATA, Sim = window.APEXSim;
   const CN = D.compounds, LETTER = ["S", "M", "H", "I", "W", "U"], STAT = ["GREEN", "VSC", "SAFETY CAR", "RED FLAG"];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,6 +36,7 @@
     $("pinfo").textContent = src;
     $("tinfo").textContent = `pit loss ${p.pit_loss.toFixed(1)}s · SC ${(p.p_sc * 100).toFixed(1)}%/lap`;
     $("lap").max = r.laps - 1; $("lapt").textContent = r.laps;
+    setupMap(); tau = 0;
     st.sel = sel ?? null;
     setLap(lap ?? Math.max(2, Math.round(r.laps * 0.35)));
   }
@@ -47,6 +48,114 @@
     st.snap = Sim.snapshot(r, st.lap);
     if (!st.sel || !st.snap.cars.some((c) => c.n === st.sel)) st.sel = st.snap.cars[0]?.n;
     closeReveal(); renderStrip(); renderTower(); renderDriver(); renderChart(); scheduleSim();
+    animateTo(st.snap.cutoff);
+  }
+
+  // ---------- live track map: cars placed by their real timing, never the future
+  const SVGNS = "http://www.w3.org/2000/svg";
+  let trk = null, anim = null, tau = 0;
+  function setupMap() {
+    const t = (D.tracks || {})[st.race.circuit];
+    $("trkname").textContent = st.race.circuit.toUpperCase();
+    $("trklen").textContent = t ? `${(t.length_m / 1000).toFixed(2)} KM` : "";
+    const svg = $("map");
+    if (!t) { svg.innerHTML = ""; trk = null; return; }
+    const pts = []; for (let i = 0; i < t.pts.length; i += 2) pts.push([t.pts[i], t.pts[i + 1]]);
+    const pad = 40;
+    svg.setAttribute("viewBox", `${-pad} ${-pad} ${t.w + 2 * pad} ${t.h + 2 * pad}`);
+    svg.dataset.full = `${-pad} ${-pad} ${t.w + 2 * pad} ${t.h + 2 * pad}`; vb = null;
+    const d = "M" + pts.map((p) => p.join(" ")).join("L") + "Z";
+    const [x0, y0] = pts[0], [x1, y1] = pts[3];
+    const ang = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+    svg.innerHTML = `<defs><filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="chq" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern></defs>
+      <path d="${d}" fill="none" stroke="#000" stroke-width="34" stroke-linejoin="round" opacity=".55" transform="translate(6 10)"/>
+      <path d="${d}" fill="none" stroke="#26262c" stroke-width="28" stroke-linejoin="round"/>
+      <path d="${d}" fill="none" stroke="#3b3b44" stroke-width="20" stroke-linejoin="round"/>
+      <path id="trkglow" d="${d}" fill="none" stroke="#ff3b47" stroke-width="3" filter="url(#glow)"/>
+      <path class="flow" d="${d}" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+      <rect x="-5" y="-17" width="10" height="34" fill="url(#chq)" transform="translate(${x0} ${y0}) rotate(${ang})"/>
+      <g id="cars"></g>`;
+    trk = { pts, n: pts.length };
+  }
+  function trackPoint(f) {
+    const x = ((f % 1) + 1) % 1 * trk.n, i = Math.floor(x), j = (i + 1) % trk.n, u = x - i;
+    return [trk.pts[i][0] * (1 - u) + trk.pts[j][0] * u, trk.pts[i][1] * (1 - u) + trk.pts[j][1] * u];
+  }
+  let vb = null;   // current map camera (viewBox), eased toward its target
+  function drawCars(time) {
+    if (!trk) return;
+    const cars = st.snap.cars, g = $("cars");
+    const glow = ["#ff3b47", "#ff8a00", "#ffcc00", "#ff3b47"][st.snap.status];
+    $("trkglow").setAttribute("stroke", glow);
+    const placed = cars.map((c) => {
+      const rows = st.race.drivers.find((x) => x.n === c.n).laps.filter((r) => r[1] != null && r[1] <= time + 1e-6);
+      const last = rows[rows.length - 1];
+      const lapT = (last && last[2]) || c.base || 90;
+      const f = last ? Math.min(0.995, Math.max(0, (time - last[1]) / lapT)) : 0;
+      return { c, f, p: trackPoint(f) };
+    }).reverse();   // leader drawn last, on top
+    // comet trails: the last ~2.5% of a lap behind each car
+    const trails = placed.map(({ c, f }) => {
+      const pts = []; for (let k = 8; k >= 0; k--) pts.push(trackPoint(f - k * 0.003));
+      return `<polyline points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" stroke="${esc(c.colour)}" stroke-width="${c.n === st.sel ? 9 : 6}" stroke-linecap="round" opacity="${c.n === st.sel ? 0.75 : 0.45}"/>`;
+    }).join("");
+    g.innerHTML = `<g filter="url(#glow)">${trails}</g>` + placed.map(({ c, p }) => {
+      const sel = c.n === st.sel, r = sel ? 15 : 11, show = sel || c.rank <= 3;
+      return `<g class="car${sel ? " sel" : ""}" data-n="${c.n}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})">
+        ${sel ? `<circle class="ring" r="${r}" fill="none" stroke="#fff" stroke-width="3"/>` : ""}
+        <circle r="${r}" fill="${esc(c.colour)}" stroke="${sel ? "#fff" : "#000"}" stroke-width="${sel ? 4 : 3}"/>
+        ${show ? `<text x="${r + 6}" y="7">${c.rank}·${esc(c.code)}</text>` : ""}<title>P${c.rank} ${esc(c.code)}</title></g>`;
+    }).join("");
+    // follow cam: zoom the map onto the selected car
+    const svg = $("map"), full = svg.dataset.full.split(" ").map(Number);
+    let target = full;
+    const me = placed.find((x) => x.c.n === st.sel);
+    if ($("mapwrap").classList.contains("follow") && me) {
+      const w = full[2] / 3.2, hh = full[3] / 3.2;
+      target = [me.p[0] - w / 2, me.p[1] - hh / 2, w, hh];
+    }
+    vb = vb ? vb.map((v, i) => v + (target[i] - v) * 0.18) : target;
+    svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
+    if (Math.abs(vb[2] - target[2]) > 1 || Math.abs(vb[0] - target[0]) > 1) { cancelAnimationFrame(camRaf); camRaf = requestAnimationFrame(() => drawCars(time)); }
+
+    const lead = cars[0], s = selCar();
+    $("hudl").innerHTML = `LEADER <b>${esc(lead.code)}</b><br>LAP <b>${st.lap}/${st.race.laps}</b><br><span style="color:${glow}">■</span> ${["GREEN", "VSC", "SAFETY CAR", "RED FLAG"][st.snap.status]}`;
+    $("hudr").innerHTML = s ? `FOCUS <b>${esc(s.code)}</b> P${s.rank}<br>${CN[s.comp]} · ${s.age} LAPS<br>${s.stops} STOP${s.stops === 1 ? "" : "S"}` : "";
+    if (s) {
+      const ahead = cars.find((x) => x.rank === s.rank - 1), behind = cars.find((x) => x.rank === s.rank + 1);
+      const gap = (a, b) => (a && b && a.gap != null && b.gap != null && !a.lapsDown && !b.lapsDown ? Math.abs(a.gap - b.gap).toFixed(1) + "s" : "—");
+      $("hudb").innerHTML = `<div class="battle"><span class="bt">BATTLE · ${esc(s.code)}</span>
+        ${ahead ? `<span class="sw" style="background:${esc(ahead.colour)}"></span><b>▲ ${esc(ahead.code)}</b><span>${gap(s, ahead)}</span>` : `<span></span><b>▲ —</b><span>leading</span>`}
+        ${behind ? `<span class="sw" style="background:${esc(behind.colour)}"></span><b>▼ ${esc(behind.code)}</b><span>${gap(behind, s)}</span>` : `<span></span><b>▼ —</b><span>last</span>`}</div>`;
+    }
+  }
+  let camRaf = 0;
+  $("map").addEventListener("click", (e) => {
+    const g = e.target.closest && e.target.closest(".car");
+    if (!g) return;
+    st.sel = +g.dataset.n; closeReveal(); renderTower(); renderDriver(); renderChart(); drawCars(tau); scheduleSim();
+  });
+  $("follow").addEventListener("click", () => {
+    const on = $("mapwrap").classList.toggle("follow");
+    $("follow").setAttribute("aria-pressed", on); drawCars(tau);
+  });
+  $("tilt").addEventListener("click", () => {
+    const on = $("mapwrap").classList.toggle("tilt");
+    $("tilt").setAttribute("aria-pressed", on); $("tilt").textContent = on ? "3D VIEW" : "2D VIEW";
+  });
+  $("mapwrap").classList.add("tilt");
+  // move cars smoothly from the previous cutoff to the new one (only data up to the new lap)
+  function animateTo(newTau) {
+    cancelAnimationFrame(anim);
+    const from = tau && newTau > tau && newTau - tau < 400 ? tau : newTau, t0 = performance.now(), dur = st.timer ? 1300 : 600;
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / dur);
+      tau = from + (newTau - from) * u;
+      drawCars(tau);
+      if (u < 1) anim = requestAnimationFrame(step);
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { tau = newTau; drawCars(tau); } else anim = requestAnimationFrame(step);
   }
 
   function renderStrip() {
@@ -77,7 +186,7 @@
     const out = st.race.drivers.length - cars.length;
     $("tower").innerHTML = rows + (out > 0 ? `<div class="ret">${out} car${out > 1 ? "s" : ""} out of the race</div>` : "");
     $("tower").querySelectorAll(".row").forEach((el) => {
-      const pick = () => { st.sel = +el.dataset.n; closeReveal(); renderTower(); renderDriver(); renderChart(); scheduleSim(); };
+      const pick = () => { st.sel = +el.dataset.n; closeReveal(); renderTower(); renderDriver(); renderChart(); drawCars(tau); scheduleSim(); };
       el.addEventListener("click", pick);
       el.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
     });
@@ -267,23 +376,6 @@
     else if (e.key === "ArrowLeft") setLap(st.lap - 1);
     else if (e.key === " ") { e.preventDefault(); $("play").click(); }
   });
-
-  // results section, from scripts/backtest.js
-  if (BT) {
-    const p = BT.pit;
-    $("bigs").innerHTML = [
-      [pct(p.boxRate), `of ${p.box} real pit stops, APEX also said box`],
-      [pct(p.stayRate), `of ${p.stay} laps the team stayed out, APEX agreed`],
-      [pct(p.tyreRate), "of shared box calls picked the same tyre"],
-    ].map(([b, s]) => `<div class="big"><b>${b}</b><span>${s}</span></div>`).join("");
-    $("tyrenote").innerHTML = `<b>Weak spot:</b> APEX is good at <i>when</i> to stop but often disagrees on <i>which</i> tyre. Its wear models are averaged over earlier races, while teams also know their own car's long-run pace from practice.`;
-    const mx = Math.max(...BT.distance.flatMap((d) => [d.sim, d.hold]));
-    $("bars").innerHTML = BT.distance.map((d) => `<div class="grp">
-      <div class="r"><span class="lbl">${d.pct}% in</span><div class="b" style="width:${(d.sim / mx) * 100}%"></div><span class="v">${d.sim.toFixed(2)}</span></div>
-      <div class="r"><span class="lbl"></span><div class="b h" style="width:${(d.hold / mx) * 100}%"></div><span class="v">${d.hold.toFixed(2)}</span></div></div>`).join("");
-    const early = BT.distance.filter((d) => d.sim < d.hold).map((d) => d.pct + "%");
-    $("barnote").innerHTML = `<b>Honest result:</b> the simulator beats the simple guess at ${early.join(" and ")} race distance, when there are still stops and Safety Cars to come. Late in a race the order rarely changes, and the simple guess wins. ${BT.races} dry Grands Prix, ${BT.distance[0].n} finishers per checkpoint.`;
-  }
 
   // ---- 3D: sections rise in as they scroll into view; cards tilt toward the pointer
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

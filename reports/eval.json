@@ -1,0 +1,4631 @@
+{
+ "generated": "2026-12-15",
+ "seconds": 413,
+ "races_2026": 19,
+ "races_2025": 20,
+ "metrics_2026": {
+  "mae": 1.584,
+  "mae_hold": 1.736,
+  "brier_podium": 0.0676,
+  "brier_base_podium": 0.0771,
+  "skill_podium": 0.124,
+  "brier_points": 0.0894,
+  "brier_base_points": 0.091,
+  "skill_points": 0.018,
+  "mae_script": 1.631,
+  "spearman_script": 0.892,
+  "by_checkpoint": {
+   "25": {
+    "mae": 1.907,
+    "mae_hold": 2.296,
+    "mae_script": 1.887
+   },
+   "50": {
+    "mae": 1.719,
+    "mae_hold": 1.778,
+    "mae_script": 1.88
+   },
+   "75": {
+    "mae": 1.123,
+    "mae_hold": 1.132,
+    "mae_script": 1.123
+   }
+  }
+ },
+ "metrics_2025": {
+  "mae": 1.78,
+  "mae_hold": 1.899,
+  "brier_podium": 0.047,
+  "brier_base_podium": 0.0492,
+  "skill_podium": 0.045,
+  "brier_points": 0.0964,
+  "brier_base_points": 0.1032,
+  "skill_points": 0.066,
+  "mae_script": 1.957,
+  "spearman_script": 0.847,
+  "by_checkpoint": {
+   "25": {
+    "mae": 2.096,
+    "mae_hold": 2.298,
+    "mae_script": 2.352
+   },
+   "50": {
+    "mae": 1.812,
+    "mae_hold": 2.166,
+    "mae_script": 2.112
+   },
+   "75": {
+    "mae": 1.433,
+    "mae_hold": 1.232,
+    "mae_script": 1.407
+   }
+  }
+ },
+ "metrics_2026_frozen": {
+  "mae": 1.583,
+  "mae_hold": 1.736,
+  "brier_podium": 0.0665,
+  "brier_base_podium": 0.0771,
+  "skill_podium": 0.137,
+  "brier_points": 0.0877,
+  "brier_base_points": 0.091,
+  "skill_points": 0.036,
+  "mae_script": 1.634,
+  "spearman_script": 0.887,
+  "by_checkpoint": {
+   "25": {
+    "mae": 1.889,
+    "mae_hold": 2.296,
+    "mae_script": 1.86
+   },
+   "50": {
+    "mae": 1.741,
+    "mae_hold": 1.778,
+    "mae_script": 1.928
+   },
+   "75": {
+    "mae": 1.118,
+    "mae_hold": 1.132,
+    "mae_script": 1.111
+   }
+  }
+ },
+ "reliability": {
+  "podium": [
+   [
+    0.006,
+    0.013,
+    603
+   ],
+   [
+    0.14,
+    0.14,
+    50
+   ],
+   [
+    0.255,
+    0.346,
+    26
+   ],
+   [
+    0.349,
+    0.324,
+    37
+   ],
+   [
+    0.453,
+    0.688,
+    32
+   ],
+   [
+    0.548,
+    0.55,
+    20
+   ],
+   [
+    0.647,
+    0.619,
+    21
+   ],
+   [
+    0.738,
+    0.704,
+    27
+   ],
+   [
+    0.836,
+    0.909,
+    22
+   ],
+   [
+    0.961,
+    0.885,
+    52
+   ]
+  ],
+  "points": [
+   [
+    0.014,
+    0.085,
+    246
+   ],
+   [
+    0.142,
+    0.205,
+    39
+   ],
+   [
+    0.253,
+    0.455,
+    33
+   ],
+   [
+    0.357,
+    0.368,
+    19
+   ],
+   [
+    0.453,
+    0.654,
+    26
+   ],
+   [
+    0.559,
+    0.64,
+    25
+   ],
+   [
+    0.646,
+    0.786,
+    28
+   ],
+   [
+    0.744,
+    0.85,
+    20
+   ],
+   [
+    0.846,
+    0.795,
+    39
+   ],
+   [
+    0.993,
+    0.971,
+    415
+   ]
+  ]
+ },
+ "ablations": {
+  "full model": {
+   "mae": 1.584,
+   "skill_podium": 0.124,
+   "skill_points": 0.018,
+   "mae_script": 1.631,
+   "spearman_script": 0.892
+  },
+  "sc": {
+   "mae": 1.584,
+   "skill_podium": 0.124,
+   "skill_points": 0.019,
+   "mae_script": 1.615,
+   "spearman_script": 0.893
+  },
+  "traffic": {
+   "mae": 1.59,
+   "skill_podium": 0.115,
+   "skill_points": 0.016,
+   "mae_script": 1.629,
+   "spearman_script": 0.893
+  },
+  "tyres": {
+   "mae": 1.682,
+   "skill_podium": 0.057,
+   "skill_points": -0.014,
+   "mae_script": 1.503,
+   "spearman_script": 0.916
+  },
+  "pace": {
+   "mae": 1.729,
+   "skill_podium": 0.04,
+   "skill_points": -0.149,
+   "mae_script": 1.97,
+   "spearman_script": 0.851
+  },
+  "rivals": {
+   "mae": 2.244,
+   "skill_podium": -0.376,
+   "skill_points": -0.438,
+   "mae_script": 1.631,
+   "spearman_script": 0.892
+  }
+ },
+ "deg_by_year": {
+  "2023": {
+   "SOFT": 0.0566,
+   "MEDIUM": 0.0422,
+   "HARD": 0.0571
+  },
+  "2024": {
+   "SOFT": 0.0979,
+   "MEDIUM": 0.0682,
+   "HARD": 0.051
+  },
+  "2025": {
+   "SOFT": 0.0415,
+   "MEDIUM": 0.045,
+   "HARD": 0.0319
+  },
+  "2026": {
+   "SOFT": 0.0644,
+   "MEDIUM": 0.0546,
+   "HARD": 0.0538
+  }
+ },
+ "audit": {
+  "n": 774,
+  "n_stops": 376,
+  "n_stays": 398,
+  "agree_box": 0.628,
+  "agree_stay": 0.786,
+  "same_tyre": 0.318,
+  "verdicts": {
+   "optimal": 0.596,
+   "costly": 0.203,
+   "fine": 0.202
+  },
+  "mean_regret": 0.264,
+  "luck_sd": 2.321,
+  "teams": [
+   {
+    "team": "Cadillac",
+    "colour": "#909090",
+    "calls": 66,
+    "regret": 0.102,
+    "lost": 6.747,
+    "optimal": 0.742,
+    "luck": -1.436
+   },
+   {
+    "team": "Aston Martin",
+    "colour": "#229971",
+    "calls": 61,
+    "regret": 0.122,
+    "lost": 7.45,
+    "optimal": 0.721,
+    "luck": -0.94
+   },
+   {
+    "team": "Haas F1 Team",
+    "colour": "#9C9FA2",
+    "calls": 76,
+    "regret": 0.234,
+    "lost": 17.792,
+    "optimal": 0.579,
+    "luck": -0.066
+   },
+   {
+    "team": "Williams",
+    "colour": "#1868DB",
+    "calls": 84,
+    "regret": 0.24,
+    "lost": 20.157,
+    "optimal": 0.583,
+    "luck": -1.267
+   },
+   {
+    "team": "Alpine",
+    "colour": "#00A1E8",
+    "calls": 70,
+    "regret": 0.243,
+    "lost": 17.001,
+    "optimal": 0.586,
+    "luck": -0.827
+   },
+   {
+    "team": "Red Bull Racing",
+    "colour": "#4781D7",
+    "calls": 71,
+    "regret": 0.266,
+    "lost": 18.918,
+    "optimal": 0.634,
+    "luck": -1.164
+   },
+   {
+    "team": "McLaren",
+    "colour": "#F47600",
+    "calls": 67,
+    "regret": 0.281,
+    "lost": 18.802,
+    "optimal": 0.537,
+    "luck": -0.235
+   },
+   {
+    "team": "Racing Bulls",
+    "colour": "#6C98FF",
+    "calls": 70,
+    "regret": 0.304,
+    "lost": 21.306,
+    "optimal": 0.514,
+    "luck": -1.147
+   },
+   {
+    "team": "Ferrari",
+    "colour": "#ED1131",
+    "calls": 72,
+    "regret": 0.33,
+    "lost": 23.787,
+    "optimal": 0.569,
+    "luck": -0.18
+   },
+   {
+    "team": "Audi",
+    "colour": "#F50537",
+    "calls": 67,
+    "regret": 0.356,
+    "lost": 23.835,
+    "optimal": 0.597,
+    "luck": -0.462
+   },
+   {
+    "team": "Mercedes",
+    "colour": "#00D7B6",
+    "calls": 70,
+    "regret": 0.407,
+    "lost": 28.481,
+    "optimal": 0.514,
+    "luck": 0.204
+   }
+  ],
+  "worst": [
+   {
+    "race": "Monaco",
+    "circuit": "Monte Carlo",
+    "key": 11299,
+    "lap": 72,
+    "driver": "RUS",
+    "team": "Mercedes",
+    "colour": "#00D7B6",
+    "pos": 4,
+    "tyre": "SOFT",
+    "age": 6,
+    "call": "BOX",
+    "call_comp": 0.0,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 5.987,
+    "e_best": 1.527,
+    "e_stay": 1.527,
+    "regret": 4.46,
+    "actual": 14.0,
+    "luck": 8.013,
+    "agree": false,
+    "verdict": "costly"
+   },
+   {
+    "race": "Hungary",
+    "circuit": "Hungaroring",
+    "key": 11342,
+    "lap": 29,
+    "driver": "BOR",
+    "team": "Audi",
+    "colour": "#F50537",
+    "pos": 9,
+    "tyre": "SOFT",
+    "age": 26,
+    "call": "BOX",
+    "call_comp": 2.0,
+    "apex": "BOX",
+    "apex_comp": 0.0,
+    "e_team": 14.197,
+    "e_best": 11.659,
+    "e_stay": 14.048,
+    "regret": 2.538,
+    "actual": 11.0,
+    "luck": -3.197,
+    "agree": true,
+    "verdict": "costly"
+   },
+   {
+    "race": "United Kingdom",
+    "circuit": "Silverstone",
+    "key": 11326,
+    "lap": 43,
+    "driver": "ANT",
+    "team": "Mercedes",
+    "colour": "#00D7B6",
+    "pos": 2,
+    "tyre": "HARD",
+    "age": 5,
+    "call": "BOX",
+    "call_comp": 1.0,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 4.445,
+    "e_best": 1.992,
+    "e_stay": 1.992,
+    "regret": 2.453,
+    "actual": 9.0,
+    "luck": 4.555,
+    "agree": false,
+    "verdict": "costly"
+   },
+   {
+    "race": "Hungary",
+    "circuit": "Hungaroring",
+    "key": 11342,
+    "lap": 30,
+    "driver": "HAM",
+    "team": "Ferrari",
+    "colour": "#ED1131",
+    "pos": 4,
+    "tyre": "HARD",
+    "age": 14,
+    "call": "BOX",
+    "call_comp": 2.0,
+    "apex": "BOX",
+    "apex_comp": 0.0,
+    "e_team": 5.595,
+    "e_best": 3.423,
+    "e_stay": 4.346,
+    "regret": 2.172,
+    "actual": 4.0,
+    "luck": -1.595,
+    "agree": true,
+    "verdict": "costly"
+   },
+   {
+    "race": "Austria",
+    "circuit": "Spielberg",
+    "key": 11315,
+    "lap": 42,
+    "driver": "PIA",
+    "team": "McLaren",
+    "colour": "#F47600",
+    "pos": 4,
+    "tyre": "HARD",
+    "age": 20,
+    "call": "BOX",
+    "call_comp": 2.0,
+    "apex": "BOX",
+    "apex_comp": 0.0,
+    "e_team": 4.83,
+    "e_best": 2.768,
+    "e_stay": 4.156,
+    "regret": 2.062,
+    "actual": 4.0,
+    "luck": -0.83,
+    "agree": true,
+    "verdict": "costly"
+   },
+   {
+    "race": "United Kingdom",
+    "circuit": "Silverstone",
+    "key": 11326,
+    "lap": 17,
+    "driver": "VER",
+    "team": "Red Bull Racing",
+    "colour": "#4781D7",
+    "pos": 5,
+    "tyre": "MEDIUM",
+    "age": 14,
+    "call": "BOX",
+    "call_comp": 2.0,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 6.18,
+    "e_best": 4.192,
+    "e_stay": 4.192,
+    "regret": 1.988,
+    "actual": null,
+    "luck": null,
+    "agree": false,
+    "verdict": "costly"
+   }
+  ],
+  "lucky": [
+   {
+    "race": "Monaco",
+    "circuit": "Monte Carlo",
+    "key": 11299,
+    "lap": 43,
+    "driver": "LIN",
+    "team": "Racing Bulls",
+    "colour": "#6C98FF",
+    "pos": 12,
+    "tyre": "MEDIUM",
+    "age": 39,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "BOX",
+    "apex_comp": 0.0,
+    "e_team": 17.113,
+    "e_best": 17.077,
+    "e_stay": 17.113,
+    "regret": 0.036,
+    "actual": 6.0,
+    "luck": -11.113,
+    "agree": false,
+    "verdict": "optimal"
+   },
+   {
+    "race": "United States",
+    "circuit": "Las Vegas",
+    "key": 11420,
+    "lap": 10,
+    "driver": "NOR",
+    "team": "McLaren",
+    "colour": "#F47600",
+    "pos": 6,
+    "tyre": "SOFT",
+    "age": 7,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 11.246,
+    "e_best": 11.246,
+    "e_stay": 11.246,
+    "regret": 0.0,
+    "actual": 2.0,
+    "luck": -9.246,
+    "agree": true,
+    "verdict": "optimal"
+   },
+   {
+    "race": "Singapore",
+    "circuit": "Singapore",
+    "key": 11388,
+    "lap": 7,
+    "driver": "HAD",
+    "team": "Red Bull Racing",
+    "colour": "#4781D7",
+    "pos": 20,
+    "tyre": "SOFT",
+    "age": 3,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "BOX",
+    "apex_comp": 1.0,
+    "e_team": 18.791,
+    "e_best": 18.275,
+    "e_stay": 18.791,
+    "regret": 0.516,
+    "actual": 10.0,
+    "luck": -8.791,
+    "agree": false,
+    "verdict": "costly"
+   },
+   {
+    "race": "Azerbaijan",
+    "circuit": "Baku",
+    "key": 11377,
+    "lap": 20,
+    "driver": "SAI",
+    "team": "Williams",
+    "colour": "#1868DB",
+    "pos": 18,
+    "tyre": "MEDIUM",
+    "age": 17,
+    "call": "BOX",
+    "call_comp": 0.0,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 18.285,
+    "e_best": 17.332,
+    "e_stay": 17.332,
+    "regret": 0.953,
+    "actual": 10.0,
+    "luck": -8.285,
+    "agree": false,
+    "verdict": "costly"
+   }
+  ],
+  "unlucky": [
+   {
+    "race": "Azerbaijan",
+    "circuit": "Baku",
+    "key": 11377,
+    "lap": 17,
+    "driver": "PIA",
+    "team": "McLaren",
+    "colour": "#F47600",
+    "pos": 2,
+    "tyre": "SOFT",
+    "age": 14,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "BOX",
+    "apex_comp": 2.0,
+    "e_team": 3.501,
+    "e_best": 3.481,
+    "e_stay": 3.501,
+    "regret": 0.02,
+    "actual": 14.0,
+    "luck": 10.499,
+    "agree": false,
+    "verdict": "optimal"
+   },
+   {
+    "race": "Mexico",
+    "circuit": "Mexico City",
+    "key": 11404,
+    "lap": 52,
+    "driver": "HIR",
+    "team": "Haas F1 Team",
+    "colour": "#9C9FA2",
+    "pos": 18,
+    "tyre": "SOFT",
+    "age": 8,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 4.294,
+    "e_best": 4.294,
+    "e_stay": 4.294,
+    "regret": 0.0,
+    "actual": 13.0,
+    "luck": 8.706,
+    "agree": true,
+    "verdict": "optimal"
+   },
+   {
+    "race": "Monaco",
+    "circuit": "Monte Carlo",
+    "key": 11299,
+    "lap": 4,
+    "driver": "RUS",
+    "team": "Mercedes",
+    "colour": "#00D7B6",
+    "pos": 5,
+    "tyre": "MEDIUM",
+    "age": 1,
+    "call": "STAY",
+    "call_comp": null,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 5.879,
+    "e_best": 5.879,
+    "e_stay": 5.879,
+    "regret": 0.0,
+    "actual": 14.0,
+    "luck": 8.121,
+    "agree": true,
+    "verdict": "optimal"
+   },
+   {
+    "race": "Monaco",
+    "circuit": "Monte Carlo",
+    "key": 11299,
+    "lap": 72,
+    "driver": "RUS",
+    "team": "Mercedes",
+    "colour": "#00D7B6",
+    "pos": 4,
+    "tyre": "SOFT",
+    "age": 6,
+    "call": "BOX",
+    "call_comp": 0.0,
+    "apex": "STAY",
+    "apex_comp": null,
+    "e_team": 5.987,
+    "e_best": 1.527,
+    "e_stay": 1.527,
+    "regret": 4.46,
+    "actual": 14.0,
+    "luck": 8.013,
+    "agree": false,
+    "verdict": "costly"
+   }
+  ],
+  "scatter": [
+   [
+    0.18,
+    -1.08,
+    "McLaren",
+    "#F47600",
+    "NOR Australia L46"
+   ],
+   [
+    0.0,
+    -2.24,
+    "McLaren",
+    "#F47600",
+    "NOR Australia L9"
+   ],
+   [
+    0.0,
+    -1.05,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Australia L9"
+   ],
+   [
+    0.0,
+    1.07,
+    "Audi",
+    "#F50537",
+    "BOR Australia L47"
+   ],
+   [
+    0.49,
+    -0.71,
+    "Alpine",
+    "#00A1E8",
+    "GAS Australia L46"
+   ],
+   [
+    0.0,
+    0.41,
+    "Alpine",
+    "#00A1E8",
+    "GAS Australia L31"
+   ],
+   [
+    0.03,
+    0.03,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Australia L44"
+   ],
+   [
+    0.0,
+    -0.36,
+    "Ferrari",
+    "#ED1131",
+    "LEC Australia L33"
+   ],
+   [
+    0.0,
+    -0.65,
+    "Williams",
+    "#1868DB",
+    "ALB Australia L27"
+   ],
+   [
+    0.22,
+    0.39,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Australia L46"
+   ],
+   [
+    0.0,
+    0.82,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Australia L53"
+   ],
+   [
+    0.44,
+    0.28,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Australia L46"
+   ],
+   [
+    0.0,
+    0.89,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Australia L29"
+   ],
+   [
+    0.0,
+    0.76,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Australia L6"
+   ],
+   [
+    0.0,
+    1.66,
+    "Ferrari",
+    "#ED1131",
+    "HAM Australia L9"
+   ],
+   [
+    0.0,
+    -0.09,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Australia L53"
+   ],
+   [
+    0.0,
+    -1.14,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Australia L40"
+   ],
+   [
+    0.0,
+    -1.38,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD China L27"
+   ],
+   [
+    0.0,
+    0.43,
+    "Alpine",
+    "#00A1E8",
+    "GAS China L17"
+   ],
+   [
+    0.0,
+    -1.18,
+    "Cadillac",
+    "#909090",
+    "PER China L32"
+   ],
+   [
+    0.0,
+    -0.22,
+    "Mercedes",
+    "#00D7B6",
+    "ANT China L30"
+   ],
+   [
+    0.0,
+    0.06,
+    "Ferrari",
+    "#ED1131",
+    "LEC China L53"
+   ],
+   [
+    0.59,
+    1.63,
+    "Audi",
+    "#F50537",
+    "HUL China L35"
+   ],
+   [
+    0.0,
+    -0.1,
+    "Audi",
+    "#F50537",
+    "HUL China L48"
+   ],
+   [
+    0.81,
+    -4.46,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW China L9"
+   ],
+   [
+    0.0,
+    -3.58,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW China L17"
+   ],
+   [
+    0.67,
+    3.61,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO China L29"
+   ],
+   [
+    0.07,
+    0.02,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO China L46"
+   ],
+   [
+    0.0,
+    4.78,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO China L19"
+   ],
+   [
+    0.46,
+    -0.19,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN China L42"
+   ],
+   [
+    0.53,
+    -0.7,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN China L38"
+   ],
+   [
+    0.34,
+    0.13,
+    "Alpine",
+    "#00A1E8",
+    "COL China L32"
+   ],
+   [
+    0.0,
+    1.35,
+    "Alpine",
+    "#00A1E8",
+    "COL China L17"
+   ],
+   [
+    0.07,
+    -0.38,
+    "Ferrari",
+    "#ED1131",
+    "HAM China L39"
+   ],
+   [
+    0.35,
+    -4.6,
+    "Williams",
+    "#1868DB",
+    "SAI China L9"
+   ],
+   [
+    0.0,
+    -3.13,
+    "Williams",
+    "#1868DB",
+    "SAI China L31"
+   ],
+   [
+    0.0,
+    -0.87,
+    "Mercedes",
+    "#00D7B6",
+    "RUS China L33"
+   ],
+   [
+    0.0,
+    -0.0,
+    "Cadillac",
+    "#909090",
+    "BOT China L51"
+   ],
+   [
+    0.0,
+    -0.07,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA China L46"
+   ],
+   [
+    0.57,
+    0.16,
+    "McLaren",
+    "#F47600",
+    "NOR Japan L16"
+   ],
+   [
+    0.0,
+    0.51,
+    "McLaren",
+    "#F47600",
+    "NOR Japan L45"
+   ],
+   [
+    0.0,
+    1.04,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Japan L33"
+   ],
+   [
+    0.0,
+    0.12,
+    "Audi",
+    "#F50537",
+    "BOR Japan L50"
+   ],
+   [
+    0.39,
+    -1.48,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Japan L19"
+   ],
+   [
+    0.0,
+    -0.68,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Japan L50"
+   ],
+   [
+    0.0,
+    -0.23,
+    "Alpine",
+    "#00A1E8",
+    "GAS Japan L9"
+   ],
+   [
+    0.0,
+    -2.28,
+    "Cadillac",
+    "#909090",
+    "PER Japan L11"
+   ],
+   [
+    0.0,
+    -2.33,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Japan L15"
+   ],
+   [
+    0.0,
+    -1.17,
+    "Aston Martin",
+    "#229971",
+    "ALO Japan L34"
+   ],
+   [
+    0.42,
+    -1.77,
+    "Ferrari",
+    "#ED1131",
+    "LEC Japan L17"
+   ],
+   [
+    0.0,
+    -0.59,
+    "Ferrari",
+    "#ED1131",
+    "LEC Japan L45"
+   ],
+   [
+    0.0,
+    -3.9,
+    "Audi",
+    "#F50537",
+    "HUL Japan L17"
+   ],
+   [
+    0.0,
+    -6.9,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Japan L48"
+   ],
+   [
+    0.39,
+    -1.85,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Japan L19"
+   ],
+   [
+    0.0,
+    0.36,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Japan L36"
+   ],
+   [
+    0.56,
+    1.17,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Japan L18"
+   ],
+   [
+    0.0,
+    0.01,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Japan L41"
+   ],
+   [
+    0.56,
+    2.0,
+    "Alpine",
+    "#00A1E8",
+    "COL Japan L17"
+   ],
+   [
+    0.0,
+    3.55,
+    "Alpine",
+    "#00A1E8",
+    "COL Japan L11"
+   ],
+   [
+    0.0,
+    2.09,
+    "Ferrari",
+    "#ED1131",
+    "HAM Japan L35"
+   ],
+   [
+    0.0,
+    0.35,
+    "Williams",
+    "#1868DB",
+    "SAI Japan L43"
+   ],
+   [
+    0.12,
+    1.08,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Japan L21"
+   ],
+   [
+    0.0,
+    -0.04,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Japan L46"
+   ],
+   [
+    0.04,
+    -2.75,
+    "Cadillac",
+    "#909090",
+    "BOT Japan L19"
+   ],
+   [
+    0.0,
+    -0.75,
+    "Cadillac",
+    "#909090",
+    "BOT Japan L46"
+   ],
+   [
+    0.22,
+    -0.37,
+    "McLaren",
+    "#F47600",
+    "PIA Japan L18"
+   ],
+   [
+    0.0,
+    -0.76,
+    "McLaren",
+    "#F47600",
+    "PIA Japan L49"
+   ],
+   [
+    0.0,
+    0.37,
+    "McLaren",
+    "#F47600",
+    "NOR United States L27"
+   ],
+   [
+    0.0,
+    0.14,
+    "McLaren",
+    "#F47600",
+    "NOR United States L46"
+   ],
+   [
+    0.0,
+    -0.85,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United States L32"
+   ],
+   [
+    0.0,
+    0.54,
+    "Audi",
+    "#F50537",
+    "BOR United States L32"
+   ],
+   [
+    0.0,
+    0.6,
+    "Audi",
+    "#F50537",
+    "BOR United States L43"
+   ],
+   [
+    0.0,
+    0.57,
+    "Cadillac",
+    "#909090",
+    "PER United States L29"
+   ],
+   [
+    0.0,
+    0.55,
+    "Cadillac",
+    "#909090",
+    "PER United States L21"
+   ],
+   [
+    0.05,
+    -0.78,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United States L26"
+   ],
+   [
+    0.0,
+    -1.98,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United States L4"
+   ],
+   [
+    0.02,
+    0.1,
+    "Aston Martin",
+    "#229971",
+    "ALO United States L41"
+   ],
+   [
+    0.0,
+    -0.38,
+    "Aston Martin",
+    "#229971",
+    "ALO United States L14"
+   ],
+   [
+    0.14,
+    1.76,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L21"
+   ],
+   [
+    0.0,
+    2.6,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L53"
+   ],
+   [
+    0.04,
+    0.21,
+    "Aston Martin",
+    "#229971",
+    "STR United States L21"
+   ],
+   [
+    0.0,
+    0.15,
+    "Aston Martin",
+    "#229971",
+    "STR United States L37"
+   ],
+   [
+    0.0,
+    0.22,
+    "Aston Martin",
+    "#229971",
+    "STR United States L51"
+   ],
+   [
+    0.0,
+    -0.76,
+    "Williams",
+    "#1868DB",
+    "ALB United States L27"
+   ],
+   [
+    0.0,
+    -1.01,
+    "Williams",
+    "#1868DB",
+    "ALB United States L21"
+   ],
+   [
+    0.0,
+    0.64,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO United States L31"
+   ],
+   [
+    0.0,
+    1.81,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO United States L26"
+   ],
+   [
+    0.0,
+    -0.12,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United States L28"
+   ],
+   [
+    0.0,
+    0.48,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United States L19"
+   ],
+   [
+    0.0,
+    1.21,
+    "Alpine",
+    "#00A1E8",
+    "COL United States L31"
+   ],
+   [
+    0.0,
+    0.03,
+    "Alpine",
+    "#00A1E8",
+    "COL United States L15"
+   ],
+   [
+    0.0,
+    0.97,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L27"
+   ],
+   [
+    0.0,
+    0.87,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L49"
+   ],
+   [
+    0.0,
+    -0.49,
+    "Williams",
+    "#1868DB",
+    "SAI United States L28"
+   ],
+   [
+    0.0,
+    -0.29,
+    "Williams",
+    "#1868DB",
+    "SAI United States L42"
+   ],
+   [
+    0.2,
+    -1.49,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United States L20"
+   ],
+   [
+    0.0,
+    -0.84,
+    "McLaren",
+    "#F47600",
+    "PIA United States L28"
+   ],
+   [
+    0.0,
+    -1.46,
+    "McLaren",
+    "#F47600",
+    "PIA United States L38"
+   ],
+   [
+    0.03,
+    -0.05,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United States L26"
+   ],
+   [
+    0.0,
+    -0.08,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United States L51"
+   ],
+   [
+    0.0,
+    -1.41,
+    "Audi",
+    "#F50537",
+    "BOR Monaco L43"
+   ],
+   [
+    0.0,
+    -6.96,
+    "Audi",
+    "#F50537",
+    "BOR Monaco L15"
+   ],
+   [
+    0.38,
+    -4.12,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Monaco L32"
+   ],
+   [
+    0.0,
+    -3.37,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Monaco L41"
+   ],
+   [
+    0.02,
+    -3.12,
+    "Alpine",
+    "#00A1E8",
+    "GAS Monaco L45"
+   ],
+   [
+    0.0,
+    -6.71,
+    "Alpine",
+    "#00A1E8",
+    "GAS Monaco L5"
+   ],
+   [
+    0.47,
+    -6.25,
+    "Cadillac",
+    "#909090",
+    "PER Monaco L4"
+   ],
+   [
+    0.64,
+    -4.89,
+    "Cadillac",
+    "#909090",
+    "PER Monaco L9"
+   ],
+   [
+    0.0,
+    -5.13,
+    "Cadillac",
+    "#909090",
+    "PER Monaco L21"
+   ],
+   [
+    0.02,
+    -0.08,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Monaco L37"
+   ],
+   [
+    0.0,
+    -0.85,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Monaco L14"
+   ],
+   [
+    0.1,
+    -5.67,
+    "Aston Martin",
+    "#229971",
+    "ALO Monaco L29"
+   ],
+   [
+    0.0,
+    -3.35,
+    "Williams",
+    "#1868DB",
+    "ALB Monaco L43"
+   ],
+   [
+    0.0,
+    -4.35,
+    "Williams",
+    "#1868DB",
+    "ALB Monaco L26"
+   ],
+   [
+    0.92,
+    -5.42,
+    "Audi",
+    "#F50537",
+    "HUL Monaco L12"
+   ],
+   [
+    0.0,
+    1.6,
+    "Audi",
+    "#F50537",
+    "HUL Monaco L27"
+   ],
+   [
+    0.0,
+    -2.51,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Monaco L44"
+   ],
+   [
+    0.0,
+    -2.88,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Monaco L56"
+   ],
+   [
+    0.91,
+    -3.7,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Monaco L9"
+   ],
+   [
+    0.37,
+    -5.27,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Monaco L41"
+   ],
+   [
+    0.04,
+    -11.11,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Monaco L43"
+   ],
+   [
+    0.58,
+    0.51,
+    "Alpine",
+    "#00A1E8",
+    "COL Monaco L35"
+   ],
+   [
+    0.0,
+    3.0,
+    "Alpine",
+    "#00A1E8",
+    "COL Monaco L47"
+   ],
+   [
+    0.1,
+    -0.64,
+    "Ferrari",
+    "#ED1131",
+    "HAM Monaco L28"
+   ],
+   [
+    0.0,
+    0.13,
+    "Ferrari",
+    "#ED1131",
+    "HAM Monaco L20"
+   ],
+   [
+    0.37,
+    6.55,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Monaco L31"
+   ],
+   [
+    4.46,
+    8.01,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Monaco L72"
+   ],
+   [
+    0.0,
+    8.12,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Monaco L4"
+   ],
+   [
+    0.03,
+    -1.33,
+    "McLaren",
+    "#F47600",
+    "PIA Monaco L48"
+   ],
+   [
+    0.0,
+    -1.96,
+    "McLaren",
+    "#F47600",
+    "PIA Monaco L11"
+   ],
+   [
+    0.22,
+    -1.07,
+    "McLaren",
+    "#F47600",
+    "NOR Spain L13"
+   ],
+   [
+    0.72,
+    -1.02,
+    "McLaren",
+    "#F47600",
+    "NOR Spain L35"
+   ],
+   [
+    0.0,
+    -0.71,
+    "McLaren",
+    "#F47600",
+    "NOR Spain L61"
+   ],
+   [
+    0.0,
+    -1.03,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Spain L12"
+   ],
+   [
+    1.12,
+    -2.88,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Spain L29"
+   ],
+   [
+    0.0,
+    -1.64,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Spain L7"
+   ],
+   [
+    0.0,
+    -2.49,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Spain L15"
+   ],
+   [
+    0.38,
+    -1.88,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Spain L32"
+   ],
+   [
+    0.0,
+    -1.95,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Spain L58"
+   ],
+   [
+    0.0,
+    -1.84,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Spain L48"
+   ],
+   [
+    0.25,
+    -5.73,
+    "Alpine",
+    "#00A1E8",
+    "GAS Spain L14"
+   ],
+   [
+    0.0,
+    -2.32,
+    "Alpine",
+    "#00A1E8",
+    "GAS Spain L47"
+   ],
+   [
+    0.3,
+    -0.49,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Spain L11"
+   ],
+   [
+    0.4,
+    -1.43,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Spain L35"
+   ],
+   [
+    0.0,
+    -1.98,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Spain L44"
+   ],
+   [
+    1.17,
+    -6.01,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Spain L22"
+   ],
+   [
+    0.4,
+    -2.78,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Spain L37"
+   ],
+   [
+    0.17,
+    -2.18,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Spain L17"
+   ],
+   [
+    0.5,
+    -5.48,
+    "Alpine",
+    "#00A1E8",
+    "COL Spain L12"
+   ],
+   [
+    0.42,
+    -2.04,
+    "Alpine",
+    "#00A1E8",
+    "COL Spain L34"
+   ],
+   [
+    0.0,
+    -2.94,
+    "Alpine",
+    "#00A1E8",
+    "COL Spain L58"
+   ],
+   [
+    0.25,
+    -2.62,
+    "Ferrari",
+    "#ED1131",
+    "HAM Spain L11"
+   ],
+   [
+    0.46,
+    -3.16,
+    "Ferrari",
+    "#ED1131",
+    "HAM Spain L27"
+   ],
+   [
+    0.0,
+    -1.36,
+    "Ferrari",
+    "#ED1131",
+    "HAM Spain L23"
+   ],
+   [
+    0.19,
+    -0.65,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Spain L12"
+   ],
+   [
+    0.73,
+    -2.15,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Spain L36"
+   ],
+   [
+    0.0,
+    -0.13,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Spain L7"
+   ],
+   [
+    0.0,
+    -1.38,
+    "McLaren",
+    "#F47600",
+    "PIA Spain L14"
+   ],
+   [
+    0.51,
+    -1.67,
+    "McLaren",
+    "#F47600",
+    "PIA Spain L36"
+   ],
+   [
+    0.0,
+    -1.42,
+    "McLaren",
+    "#F47600",
+    "PIA Spain L18"
+   ],
+   [
+    0.24,
+    1.1,
+    "McLaren",
+    "#F47600",
+    "NOR Austria L21"
+   ],
+   [
+    1.63,
+    1.85,
+    "McLaren",
+    "#F47600",
+    "NOR Austria L47"
+   ],
+   [
+    0.0,
+    -0.05,
+    "McLaren",
+    "#F47600",
+    "NOR Austria L5"
+   ],
+   [
+    0.15,
+    -0.97,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Austria L18"
+   ],
+   [
+    1.15,
+    -0.41,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Austria L49"
+   ],
+   [
+    0.0,
+    -0.7,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Austria L5"
+   ],
+   [
+    0.13,
+    -0.62,
+    "Audi",
+    "#F50537",
+    "BOR Austria L17"
+   ],
+   [
+    1.17,
+    -0.46,
+    "Audi",
+    "#F50537",
+    "BOR Austria L44"
+   ],
+   [
+    0.0,
+    -0.03,
+    "Audi",
+    "#F50537",
+    "BOR Austria L61"
+   ],
+   [
+    0.09,
+    -0.96,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Austria L18"
+   ],
+   [
+    1.98,
+    -1.63,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Austria L40"
+   ],
+   [
+    0.0,
+    -0.64,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Austria L4"
+   ],
+   [
+    0.69,
+    -1.72,
+    "Alpine",
+    "#00A1E8",
+    "GAS Austria L13"
+   ],
+   [
+    0.8,
+    1.88,
+    "Alpine",
+    "#00A1E8",
+    "GAS Austria L38"
+   ],
+   [
+    1.11,
+    1.78,
+    "Alpine",
+    "#00A1E8",
+    "GAS Austria L33"
+   ],
+   [
+    0.44,
+    -0.33,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Austria L24"
+   ],
+   [
+    0.85,
+    1.05,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Austria L51"
+   ],
+   [
+    0.0,
+    -1.05,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Austria L10"
+   ],
+   [
+    0.56,
+    1.89,
+    "Ferrari",
+    "#ED1131",
+    "LEC Austria L13"
+   ],
+   [
+    1.88,
+    3.11,
+    "Ferrari",
+    "#ED1131",
+    "LEC Austria L37"
+   ],
+   [
+    0.0,
+    1.32,
+    "Ferrari",
+    "#ED1131",
+    "LEC Austria L59"
+   ],
+   [
+    1.94,
+    2.01,
+    "Ferrari",
+    "#ED1131",
+    "LEC Austria L50"
+   ],
+   [
+    0.23,
+    -1.82,
+    "Audi",
+    "#F50537",
+    "HUL Austria L21"
+   ],
+   [
+    1.21,
+    0.63,
+    "Audi",
+    "#F50537",
+    "HUL Austria L45"
+   ],
+   [
+    0.0,
+    -0.62,
+    "Audi",
+    "#F50537",
+    "HUL Austria L65"
+   ],
+   [
+    0.1,
+    0.51,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Austria L19"
+   ],
+   [
+    0.47,
+    -0.19,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Austria L45"
+   ],
+   [
+    0.0,
+    -1.29,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Austria L6"
+   ],
+   [
+    0.03,
+    0.81,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Austria L18"
+   ],
+   [
+    0.46,
+    0.68,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Austria L46"
+   ],
+   [
+    1.03,
+    0.96,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Austria L41"
+   ],
+   [
+    0.28,
+    -0.67,
+    "Alpine",
+    "#00A1E8",
+    "COL Austria L20"
+   ],
+   [
+    0.1,
+    0.74,
+    "Alpine",
+    "#00A1E8",
+    "COL Austria L46"
+   ],
+   [
+    0.0,
+    0.36,
+    "Alpine",
+    "#00A1E8",
+    "COL Austria L62"
+   ],
+   [
+    0.8,
+    0.15,
+    "Ferrari",
+    "#ED1131",
+    "HAM Austria L12"
+   ],
+   [
+    1.31,
+    -3.68,
+    "Ferrari",
+    "#ED1131",
+    "HAM Austria L42"
+   ],
+   [
+    0.0,
+    -0.11,
+    "Ferrari",
+    "#ED1131",
+    "HAM Austria L64"
+   ],
+   [
+    0.09,
+    -1.63,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Austria L19"
+   ],
+   [
+    1.39,
+    -2.29,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Austria L43"
+   ],
+   [
+    0.0,
+    -1.03,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Austria L5"
+   ],
+   [
+    0.31,
+    -1.95,
+    "McLaren",
+    "#F47600",
+    "PIA Austria L19"
+   ],
+   [
+    2.06,
+    -0.83,
+    "McLaren",
+    "#F47600",
+    "PIA Austria L42"
+   ],
+   [
+    0.83,
+    -0.25,
+    "McLaren",
+    "#F47600",
+    "PIA Austria L33"
+   ],
+   [
+    0.2,
+    -0.63,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Austria L45"
+   ],
+   [
+    0.0,
+    -0.21,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Austria L59"
+   ],
+   [
+    1.48,
+    -2.53,
+    "McLaren",
+    "#F47600",
+    "NOR United Kingdom L28"
+   ],
+   [
+    0.0,
+    -2.17,
+    "McLaren",
+    "#F47600",
+    "NOR United Kingdom L17"
+   ],
+   [
+    1.73,
+    -3.67,
+    "Audi",
+    "#F50537",
+    "BOR United Kingdom L26"
+   ],
+   [
+    0.0,
+    -1.34,
+    "Audi",
+    "#F50537",
+    "BOR United Kingdom L33"
+   ],
+   [
+    1.83,
+    -3.56,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United Kingdom L19"
+   ],
+   [
+    0.0,
+    -0.85,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United Kingdom L6"
+   ],
+   [
+    0.0,
+    -0.25,
+    "Alpine",
+    "#00A1E8",
+    "GAS United Kingdom L34"
+   ],
+   [
+    0.0,
+    -0.75,
+    "Cadillac",
+    "#909090",
+    "PER United Kingdom L4"
+   ],
+   [
+    1.1,
+    5.84,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Kingdom L35"
+   ],
+   [
+    1.83,
+    5.17,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Kingdom L41"
+   ],
+   [
+    2.45,
+    4.55,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Kingdom L43"
+   ],
+   [
+    0.0,
+    5.82,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Kingdom L13"
+   ],
+   [
+    0.29,
+    -2.79,
+    "Aston Martin",
+    "#229971",
+    "ALO United Kingdom L20"
+   ],
+   [
+    0.0,
+    -2.17,
+    "Aston Martin",
+    "#229971",
+    "ALO United Kingdom L13"
+   ],
+   [
+    1.38,
+    -2.34,
+    "Ferrari",
+    "#ED1131",
+    "LEC United Kingdom L25"
+   ],
+   [
+    0.0,
+    -0.12,
+    "Ferrari",
+    "#ED1131",
+    "LEC United Kingdom L43"
+   ],
+   [
+    0.29,
+    -1.78,
+    "Aston Martin",
+    "#229971",
+    "STR United Kingdom L18"
+   ],
+   [
+    0.0,
+    -1.96,
+    "Aston Martin",
+    "#229971",
+    "STR United Kingdom L33"
+   ],
+   [
+    1.81,
+    -4.93,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United Kingdom L28"
+   ],
+   [
+    0.0,
+    -3.96,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United Kingdom L12"
+   ],
+   [
+    0.0,
+    -1.55,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO United Kingdom L39"
+   ],
+   [
+    1.93,
+    -4.61,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United Kingdom L27"
+   ],
+   [
+    0.0,
+    -1.85,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United Kingdom L42"
+   ],
+   [
+    0.0,
+    -3.14,
+    "Alpine",
+    "#00A1E8",
+    "COL United Kingdom L10"
+   ],
+   [
+    0.0,
+    -0.92,
+    "Ferrari",
+    "#ED1131",
+    "HAM United Kingdom L11"
+   ],
+   [
+    1.76,
+    -4.12,
+    "Williams",
+    "#1868DB",
+    "SAI United Kingdom L20"
+   ],
+   [
+    0.0,
+    -3.58,
+    "Williams",
+    "#1868DB",
+    "SAI United Kingdom L14"
+   ],
+   [
+    0.45,
+    -1.94,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United Kingdom L34"
+   ],
+   [
+    0.0,
+    -2.46,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United Kingdom L17"
+   ],
+   [
+    0.01,
+    -2.02,
+    "Cadillac",
+    "#909090",
+    "BOT United Kingdom L29"
+   ],
+   [
+    0.0,
+    -1.51,
+    "Cadillac",
+    "#909090",
+    "BOT United Kingdom L11"
+   ],
+   [
+    0.02,
+    -3.27,
+    "McLaren",
+    "#F47600",
+    "PIA United Kingdom L36"
+   ],
+   [
+    0.7,
+    2.81,
+    "McLaren",
+    "#F47600",
+    "PIA United Kingdom L18"
+   ],
+   [
+    0.13,
+    -2.97,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United Kingdom L29"
+   ],
+   [
+    0.0,
+    -1.25,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United Kingdom L43"
+   ],
+   [
+    0.12,
+    -0.17,
+    "McLaren",
+    "#F47600",
+    "NOR Belgium L30"
+   ],
+   [
+    0.0,
+    0.58,
+    "McLaren",
+    "#F47600",
+    "NOR Belgium L15"
+   ],
+   [
+    0.0,
+    0.51,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Belgium L17"
+   ],
+   [
+    0.0,
+    -0.47,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Belgium L41"
+   ],
+   [
+    0.0,
+    -0.06,
+    "Audi",
+    "#F50537",
+    "BOR Belgium L27"
+   ],
+   [
+    0.0,
+    -1.68,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Belgium L16"
+   ],
+   [
+    0.0,
+    2.82,
+    "Alpine",
+    "#00A1E8",
+    "GAS Belgium L14"
+   ],
+   [
+    0.0,
+    -0.04,
+    "Alpine",
+    "#00A1E8",
+    "GAS Belgium L41"
+   ],
+   [
+    0.0,
+    0.13,
+    "Ferrari",
+    "#ED1131",
+    "LEC Belgium L42"
+   ],
+   [
+    0.0,
+    -0.8,
+    "Williams",
+    "#1868DB",
+    "ALB Belgium L39"
+   ],
+   [
+    0.0,
+    -0.03,
+    "Audi",
+    "#F50537",
+    "HUL Belgium L6"
+   ],
+   [
+    0.0,
+    2.08,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Belgium L15"
+   ],
+   [
+    0.0,
+    5.27,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Belgium L8"
+   ],
+   [
+    0.22,
+    0.84,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Belgium L16"
+   ],
+   [
+    0.0,
+    -0.19,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Belgium L7"
+   ],
+   [
+    0.0,
+    0.43,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Belgium L16"
+   ],
+   [
+    0.0,
+    0.37,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Belgium L28"
+   ],
+   [
+    0.0,
+    -0.48,
+    "Alpine",
+    "#00A1E8",
+    "COL Belgium L15"
+   ],
+   [
+    0.0,
+    -2.27,
+    "Alpine",
+    "#00A1E8",
+    "COL Belgium L25"
+   ],
+   [
+    0.0,
+    0.21,
+    "Ferrari",
+    "#ED1131",
+    "HAM Belgium L42"
+   ],
+   [
+    0.0,
+    0.2,
+    "Williams",
+    "#1868DB",
+    "SAI Belgium L14"
+   ],
+   [
+    0.0,
+    0.33,
+    "McLaren",
+    "#F47600",
+    "PIA Belgium L38"
+   ],
+   [
+    0.0,
+    -0.09,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Belgium L14"
+   ],
+   [
+    0.31,
+    -1.52,
+    "McLaren",
+    "#F47600",
+    "NOR Hungary L17"
+   ],
+   [
+    0.28,
+    -0.34,
+    "McLaren",
+    "#F47600",
+    "NOR Hungary L39"
+   ],
+   [
+    0.17,
+    -0.19,
+    "McLaren",
+    "#F47600",
+    "NOR Hungary L49"
+   ],
+   [
+    0.26,
+    -1.63,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Hungary L14"
+   ],
+   [
+    0.0,
+    -0.38,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Hungary L41"
+   ],
+   [
+    0.25,
+    -1.97,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Hungary L24"
+   ],
+   [
+    2.54,
+    -3.2,
+    "Audi",
+    "#F50537",
+    "BOR Hungary L29"
+   ],
+   [
+    0.84,
+    0.7,
+    "Audi",
+    "#F50537",
+    "BOR Hungary L41"
+   ],
+   [
+    0.3,
+    -1.6,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Hungary L19"
+   ],
+   [
+    0.67,
+    -2.42,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Hungary L42"
+   ],
+   [
+    0.0,
+    0.52,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Hungary L7"
+   ],
+   [
+    0.28,
+    -0.01,
+    "Alpine",
+    "#00A1E8",
+    "GAS Hungary L16"
+   ],
+   [
+    0.7,
+    -0.65,
+    "Alpine",
+    "#00A1E8",
+    "GAS Hungary L39"
+   ],
+   [
+    0.0,
+    -1.48,
+    "Alpine",
+    "#00A1E8",
+    "GAS Hungary L46"
+   ],
+   [
+    0.94,
+    -0.68,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Hungary L22"
+   ],
+   [
+    0.83,
+    0.66,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Hungary L53"
+   ],
+   [
+    0.88,
+    -0.08,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Hungary L44"
+   ],
+   [
+    0.03,
+    -2.78,
+    "Aston Martin",
+    "#229971",
+    "ALO Hungary L34"
+   ],
+   [
+    0.0,
+    0.93,
+    "Aston Martin",
+    "#229971",
+    "ALO Hungary L61"
+   ],
+   [
+    0.83,
+    -1.3,
+    "Ferrari",
+    "#ED1131",
+    "LEC Hungary L16"
+   ],
+   [
+    1.89,
+    -1.73,
+    "Ferrari",
+    "#ED1131",
+    "LEC Hungary L36"
+   ],
+   [
+    1.24,
+    -1.42,
+    "Ferrari",
+    "#ED1131",
+    "LEC Hungary L51"
+   ],
+   [
+    0.64,
+    -5.9,
+    "Aston Martin",
+    "#229971",
+    "STR Hungary L8"
+   ],
+   [
+    0.0,
+    -0.43,
+    "Aston Martin",
+    "#229971",
+    "STR Hungary L37"
+   ],
+   [
+    0.0,
+    -1.08,
+    "Aston Martin",
+    "#229971",
+    "STR Hungary L45"
+   ],
+   [
+    0.36,
+    -1.56,
+    "Audi",
+    "#F50537",
+    "HUL Hungary L19"
+   ],
+   [
+    0.0,
+    -0.7,
+    "Audi",
+    "#F50537",
+    "HUL Hungary L39"
+   ],
+   [
+    0.66,
+    -1.56,
+    "Audi",
+    "#F50537",
+    "HUL Hungary L34"
+   ],
+   [
+    0.73,
+    -2.6,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Hungary L21"
+   ],
+   [
+    0.0,
+    -1.7,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Hungary L42"
+   ],
+   [
+    0.0,
+    -0.47,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Hungary L11"
+   ],
+   [
+    0.51,
+    -0.53,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Hungary L20"
+   ],
+   [
+    0.79,
+    -1.12,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Hungary L45"
+   ],
+   [
+    0.55,
+    -0.89,
+    "Ferrari",
+    "#ED1131",
+    "HAM Hungary L13"
+   ],
+   [
+    2.17,
+    -1.59,
+    "Ferrari",
+    "#ED1131",
+    "HAM Hungary L30"
+   ],
+   [
+    0.0,
+    0.43,
+    "Ferrari",
+    "#ED1131",
+    "HAM Hungary L17"
+   ],
+   [
+    0.67,
+    -0.87,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Hungary L27"
+   ],
+   [
+    0.74,
+    -0.6,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Hungary L54"
+   ],
+   [
+    0.7,
+    -0.01,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Hungary L33"
+   ],
+   [
+    0.0,
+    0.18,
+    "McLaren",
+    "#F47600",
+    "NOR Italy L46"
+   ],
+   [
+    0.0,
+    -0.5,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Italy L13"
+   ],
+   [
+    0.22,
+    -1.21,
+    "Audi",
+    "#F50537",
+    "BOR Italy L40"
+   ],
+   [
+    0.64,
+    0.36,
+    "Alpine",
+    "#00A1E8",
+    "GAS Italy L31"
+   ],
+   [
+    0.0,
+    0.45,
+    "Cadillac",
+    "#909090",
+    "PER Italy L8"
+   ],
+   [
+    0.0,
+    -2.2,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Italy L9"
+   ],
+   [
+    0.0,
+    1.22,
+    "Racing Bulls",
+    "#6C98FF",
+    "TSU Italy L14"
+   ],
+   [
+    0.89,
+    0.48,
+    "Williams",
+    "#1868DB",
+    "ALB Italy L46"
+   ],
+   [
+    0.0,
+    3.08,
+    "Williams",
+    "#1868DB",
+    "ALB Italy L26"
+   ],
+   [
+    0.0,
+    0.63,
+    "Audi",
+    "#F50537",
+    "HUL Italy L50"
+   ],
+   [
+    1.53,
+    1.3,
+    "Red Bull Racing",
+    "#4781D7",
+    "LAW Italy L12"
+   ],
+   [
+    0.0,
+    -1.14,
+    "Red Bull Racing",
+    "#4781D7",
+    "LAW Italy L18"
+   ],
+   [
+    0.0,
+    2.93,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Italy L12"
+   ],
+   [
+    0.0,
+    -0.12,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Italy L49"
+   ],
+   [
+    0.0,
+    -4.36,
+    "Alpine",
+    "#00A1E8",
+    "COL Italy L17"
+   ],
+   [
+    0.0,
+    0.07,
+    "Ferrari",
+    "#ED1131",
+    "HAM Italy L45"
+   ],
+   [
+    0.0,
+    -1.13,
+    "Williams",
+    "#1868DB",
+    "SAI Italy L20"
+   ],
+   [
+    0.0,
+    -0.02,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Italy L40"
+   ],
+   [
+    0.3,
+    0.51,
+    "McLaren",
+    "#F47600",
+    "PIA Italy L35"
+   ],
+   [
+    0.0,
+    0.18,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Italy L45"
+   ],
+   [
+    0.0,
+    -0.18,
+    "McLaren",
+    "#F47600",
+    "NOR Spain L25"
+   ],
+   [
+    0.24,
+    -1.35,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Spain L38"
+   ],
+   [
+    0.0,
+    3.23,
+    "Audi",
+    "#F50537",
+    "BOR Spain L47"
+   ],
+   [
+    0.0,
+    3.4,
+    "Audi",
+    "#F50537",
+    "BOR Spain L13"
+   ],
+   [
+    0.0,
+    1.95,
+    "Alpine",
+    "#00A1E8",
+    "GAS Spain L11"
+   ],
+   [
+    0.0,
+    -2.23,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Spain L32"
+   ],
+   [
+    0.0,
+    1.6,
+    "Ferrari",
+    "#ED1131",
+    "LEC Spain L48"
+   ],
+   [
+    0.0,
+    -1.3,
+    "Ferrari",
+    "#ED1131",
+    "LEC Spain L7"
+   ],
+   [
+    0.19,
+    0.81,
+    "Racing Bulls",
+    "#6C98FF",
+    "TSU Spain L36"
+   ],
+   [
+    0.06,
+    1.62,
+    "Racing Bulls",
+    "#6C98FF",
+    "TSU Spain L31"
+   ],
+   [
+    0.0,
+    -1.59,
+    "Williams",
+    "#1868DB",
+    "ALB Spain L27"
+   ],
+   [
+    0.0,
+    -0.51,
+    "Audi",
+    "#F50537",
+    "HUL Spain L21"
+   ],
+   [
+    0.08,
+    -0.21,
+    "Red Bull Racing",
+    "#4781D7",
+    "LAW Spain L44"
+   ],
+   [
+    0.0,
+    -2.5,
+    "Red Bull Racing",
+    "#4781D7",
+    "LAW Spain L4"
+   ],
+   [
+    0.0,
+    -1.44,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Spain L5"
+   ],
+   [
+    0.32,
+    -2.05,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Spain L39"
+   ],
+   [
+    0.0,
+    -1.56,
+    "Alpine",
+    "#00A1E8",
+    "COL Spain L9"
+   ],
+   [
+    1.14,
+    -2.04,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Spain L28"
+   ],
+   [
+    0.0,
+    2.27,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Spain L20"
+   ],
+   [
+    0.14,
+    1.74,
+    "McLaren",
+    "#F47600",
+    "PIA Spain L42"
+   ],
+   [
+    0.0,
+    -0.47,
+    "McLaren",
+    "#F47600",
+    "PIA Spain L10"
+   ],
+   [
+    0.28,
+    3.66,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Spain L33"
+   ],
+   [
+    0.71,
+    0.2,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Spain L43"
+   ],
+   [
+    0.0,
+    0.19,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Spain L17"
+   ],
+   [
+    0.0,
+    -3.1,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Azerbaijan L25"
+   ],
+   [
+    0.0,
+    -0.46,
+    "Audi",
+    "#F50537",
+    "BOR Azerbaijan L8"
+   ],
+   [
+    0.0,
+    -0.81,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Azerbaijan L15"
+   ],
+   [
+    0.0,
+    -0.18,
+    "Cadillac",
+    "#909090",
+    "PER Azerbaijan L8"
+   ],
+   [
+    0.0,
+    -5.88,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Azerbaijan L11"
+   ],
+   [
+    0.0,
+    0.86,
+    "Ferrari",
+    "#ED1131",
+    "LEC Azerbaijan L45"
+   ],
+   [
+    0.0,
+    0.42,
+    "Audi",
+    "#F50537",
+    "HUL Azerbaijan L46"
+   ],
+   [
+    0.39,
+    0.73,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Azerbaijan L22"
+   ],
+   [
+    0.0,
+    -5.6,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Azerbaijan L7"
+   ],
+   [
+    0.0,
+    -6.27,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Azerbaijan L6"
+   ],
+   [
+    0.0,
+    -0.03,
+    "Ferrari",
+    "#ED1131",
+    "HAM Azerbaijan L46"
+   ],
+   [
+    0.95,
+    -8.29,
+    "Williams",
+    "#1868DB",
+    "SAI Azerbaijan L20"
+   ],
+   [
+    0.15,
+    -8.21,
+    "Williams",
+    "#1868DB",
+    "SAI Azerbaijan L25"
+   ],
+   [
+    0.0,
+    -2.24,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Azerbaijan L26"
+   ],
+   [
+    0.02,
+    10.5,
+    "McLaren",
+    "#F47600",
+    "PIA Azerbaijan L17"
+   ],
+   [
+    0.0,
+    1.2,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Azerbaijan L46"
+   ],
+   [
+    0.0,
+    -0.49,
+    "McLaren",
+    "#F47600",
+    "NOR Singapore L32"
+   ],
+   [
+    1.73,
+    -0.29,
+    "McLaren",
+    "#F47600",
+    "NOR Singapore L24"
+   ],
+   [
+    0.0,
+    -0.58,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Singapore L32"
+   ],
+   [
+    0.0,
+    -0.62,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Singapore L46"
+   ],
+   [
+    0.09,
+    -3.96,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Singapore L33"
+   ],
+   [
+    0.52,
+    -8.79,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Singapore L7"
+   ],
+   [
+    0.0,
+    2.62,
+    "Alpine",
+    "#00A1E8",
+    "GAS Singapore L29"
+   ],
+   [
+    0.06,
+    -0.88,
+    "Alpine",
+    "#00A1E8",
+    "GAS Singapore L48"
+   ],
+   [
+    0.0,
+    0.78,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Singapore L23"
+   ],
+   [
+    0.0,
+    -0.0,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Singapore L58"
+   ],
+   [
+    0.4,
+    0.64,
+    "Aston Martin",
+    "#229971",
+    "ALO Singapore L35"
+   ],
+   [
+    0.0,
+    -1.01,
+    "Aston Martin",
+    "#229971",
+    "ALO Singapore L45"
+   ],
+   [
+    0.0,
+    -0.06,
+    "Ferrari",
+    "#ED1131",
+    "LEC Singapore L24"
+   ],
+   [
+    0.0,
+    -0.4,
+    "Ferrari",
+    "#ED1131",
+    "LEC Singapore L32"
+   ],
+   [
+    0.0,
+    -0.41,
+    "Audi",
+    "#F50537",
+    "HUL Singapore L30"
+   ],
+   [
+    1.33,
+    -1.09,
+    "Audi",
+    "#F50537",
+    "HUL Singapore L26"
+   ],
+   [
+    0.0,
+    -0.47,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Singapore L31"
+   ],
+   [
+    0.0,
+    -0.65,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Singapore L51"
+   ],
+   [
+    0.0,
+    3.86,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Singapore L28"
+   ],
+   [
+    0.46,
+    -4.01,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO Singapore L6"
+   ],
+   [
+    0.0,
+    0.93,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Singapore L26"
+   ],
+   [
+    1.35,
+    -0.82,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN Singapore L21"
+   ],
+   [
+    0.0,
+    3.72,
+    "Ferrari",
+    "#ED1131",
+    "HAM Singapore L18"
+   ],
+   [
+    0.0,
+    2.06,
+    "Ferrari",
+    "#ED1131",
+    "HAM Singapore L42"
+   ],
+   [
+    0.0,
+    1.38,
+    "Williams",
+    "#1868DB",
+    "SAI Singapore L31"
+   ],
+   [
+    0.0,
+    -0.04,
+    "Williams",
+    "#1868DB",
+    "SAI Singapore L47"
+   ],
+   [
+    1.55,
+    -1.2,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Singapore L33"
+   ],
+   [
+    0.0,
+    -0.57,
+    "McLaren",
+    "#F47600",
+    "PIA Singapore L33"
+   ],
+   [
+    0.0,
+    -0.09,
+    "McLaren",
+    "#F47600",
+    "PIA Singapore L53"
+   ],
+   [
+    0.0,
+    2.75,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Singapore L33"
+   ],
+   [
+    0.0,
+    2.2,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA Singapore L49"
+   ],
+   [
+    0.81,
+    -0.89,
+    "McLaren",
+    "#F47600",
+    "NOR United States L16"
+   ],
+   [
+    0.17,
+    1.9,
+    "McLaren",
+    "#F47600",
+    "NOR United States L37"
+   ],
+   [
+    0.0,
+    0.06,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United States L13"
+   ],
+   [
+    0.21,
+    -2.33,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United States L31"
+   ],
+   [
+    0.0,
+    0.77,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United States L19"
+   ],
+   [
+    1.12,
+    -0.72,
+    "Audi",
+    "#F50537",
+    "BOR United States L26"
+   ],
+   [
+    0.0,
+    -3.82,
+    "Audi",
+    "#F50537",
+    "BOR United States L6"
+   ],
+   [
+    0.56,
+    0.18,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United States L25"
+   ],
+   [
+    0.0,
+    0.13,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United States L42"
+   ],
+   [
+    0.95,
+    -2.32,
+    "Alpine",
+    "#00A1E8",
+    "GAS United States L24"
+   ],
+   [
+    0.37,
+    -0.25,
+    "Alpine",
+    "#00A1E8",
+    "GAS United States L18"
+   ],
+   [
+    0.56,
+    -1.62,
+    "Cadillac",
+    "#909090",
+    "PER United States L23"
+   ],
+   [
+    0.2,
+    -2.36,
+    "Cadillac",
+    "#909090",
+    "PER United States L14"
+   ],
+   [
+    0.51,
+    -2.33,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United States L24"
+   ],
+   [
+    0.0,
+    -3.1,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United States L4"
+   ],
+   [
+    0.0,
+    4.67,
+    "Aston Martin",
+    "#229971",
+    "ALO United States L28"
+   ],
+   [
+    0.87,
+    1.69,
+    "Aston Martin",
+    "#229971",
+    "ALO United States L42"
+   ],
+   [
+    0.0,
+    -0.68,
+    "Aston Martin",
+    "#229971",
+    "ALO United States L8"
+   ],
+   [
+    0.19,
+    -1.51,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L15"
+   ],
+   [
+    1.14,
+    -2.04,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L39"
+   ],
+   [
+    0.0,
+    -2.27,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L5"
+   ],
+   [
+    0.0,
+    -3.42,
+    "Aston Martin",
+    "#229971",
+    "STR United States L15"
+   ],
+   [
+    0.0,
+    -1.0,
+    "Aston Martin",
+    "#229971",
+    "STR United States L41"
+   ],
+   [
+    1.0,
+    -0.14,
+    "Aston Martin",
+    "#229971",
+    "STR United States L23"
+   ],
+   [
+    0.0,
+    -2.3,
+    "Williams",
+    "#1868DB",
+    "ALB United States L16"
+   ],
+   [
+    0.45,
+    -1.33,
+    "Williams",
+    "#1868DB",
+    "ALB United States L31"
+   ],
+   [
+    0.0,
+    -1.04,
+    "Williams",
+    "#1868DB",
+    "ALB United States L20"
+   ],
+   [
+    1.0,
+    -1.25,
+    "Audi",
+    "#F50537",
+    "HUL United States L29"
+   ],
+   [
+    1.17,
+    -2.19,
+    "Audi",
+    "#F50537",
+    "HUL United States L24"
+   ],
+   [
+    0.86,
+    -2.24,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United States L25"
+   ],
+   [
+    0.0,
+    -0.98,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United States L34"
+   ],
+   [
+    0.86,
+    0.18,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO United States L21"
+   ],
+   [
+    0.26,
+    1.29,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "OCO United States L15"
+   ],
+   [
+    0.25,
+    -0.85,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United States L18"
+   ],
+   [
+    0.25,
+    -1.61,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United States L40"
+   ],
+   [
+    0.0,
+    -0.25,
+    "Racing Bulls",
+    "#6C98FF",
+    "LIN United States L28"
+   ],
+   [
+    0.18,
+    0.04,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L14"
+   ],
+   [
+    1.15,
+    -1.07,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L38"
+   ],
+   [
+    0.09,
+    -0.35,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L33"
+   ],
+   [
+    0.82,
+    -0.96,
+    "Williams",
+    "#1868DB",
+    "SAI United States L17"
+   ],
+   [
+    0.0,
+    0.62,
+    "Williams",
+    "#1868DB",
+    "SAI United States L38"
+   ],
+   [
+    0.01,
+    1.91,
+    "Williams",
+    "#1868DB",
+    "SAI United States L30"
+   ],
+   [
+    0.54,
+    0.87,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United States L22"
+   ],
+   [
+    0.0,
+    3.6,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United States L5"
+   ],
+   [
+    0.59,
+    -0.56,
+    "McLaren",
+    "#F47600",
+    "PIA United States L15"
+   ],
+   [
+    0.02,
+    -0.1,
+    "McLaren",
+    "#F47600",
+    "PIA United States L42"
+   ],
+   [
+    0.12,
+    2.38,
+    "McLaren",
+    "#F47600",
+    "NOR Mexico L39"
+   ],
+   [
+    0.44,
+    -0.04,
+    "McLaren",
+    "#F47600",
+    "NOR Mexico L21"
+   ],
+   [
+    0.0,
+    -1.47,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Mexico L27"
+   ],
+   [
+    0.5,
+    -2.2,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Mexico L23"
+   ],
+   [
+    0.0,
+    0.07,
+    "Audi",
+    "#F50537",
+    "BOR Mexico L38"
+   ],
+   [
+    0.0,
+    0.21,
+    "Audi",
+    "#F50537",
+    "BOR Mexico L65"
+   ],
+   [
+    0.0,
+    2.47,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Mexico L41"
+   ],
+   [
+    0.0,
+    -1.49,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Mexico L56"
+   ],
+   [
+    0.09,
+    -2.68,
+    "Alpine",
+    "#00A1E8",
+    "GAS Mexico L17"
+   ],
+   [
+    0.27,
+    -4.39,
+    "Alpine",
+    "#00A1E8",
+    "GAS Mexico L31"
+   ],
+   [
+    0.61,
+    0.26,
+    "Cadillac",
+    "#909090",
+    "PER Mexico L30"
+   ],
+   [
+    1.1,
+    -0.18,
+    "Cadillac",
+    "#909090",
+    "PER Mexico L59"
+   ],
+   [
+    0.12,
+    0.42,
+    "Cadillac",
+    "#909090",
+    "PER Mexico L18"
+   ],
+   [
+    0.0,
+    1.77,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Mexico L43"
+   ],
+   [
+    0.0,
+    -1.93,
+    "Mercedes",
+    "#00D7B6",
+    "ANT Mexico L13"
+   ],
+   [
+    0.47,
+    0.97,
+    "Ferrari",
+    "#ED1131",
+    "LEC Mexico L27"
+   ],
+   [
+    0.0,
+    -0.52,
+    "Ferrari",
+    "#ED1131",
+    "LEC Mexico L59"
+   ],
+   [
+    0.0,
+    -2.77,
+    "Williams",
+    "#1868DB",
+    "ALB Mexico L18"
+   ],
+   [
+    0.06,
+    -3.64,
+    "Williams",
+    "#1868DB",
+    "ALB Mexico L41"
+   ],
+   [
+    0.0,
+    -1.21,
+    "Williams",
+    "#1868DB",
+    "ALB Mexico L52"
+   ],
+   [
+    0.0,
+    6.32,
+    "Audi",
+    "#F50537",
+    "HUL Mexico L31"
+   ],
+   [
+    0.98,
+    -0.65,
+    "Audi",
+    "#F50537",
+    "HUL Mexico L59"
+   ],
+   [
+    0.82,
+    4.61,
+    "Audi",
+    "#F50537",
+    "HUL Mexico L23"
+   ],
+   [
+    0.32,
+    -4.75,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Mexico L11"
+   ],
+   [
+    0.0,
+    1.31,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Mexico L42"
+   ],
+   [
+    0.0,
+    -0.76,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW Mexico L54"
+   ],
+   [
+    0.0,
+    -0.11,
+    "Alpine",
+    "#00A1E8",
+    "COL Mexico L34"
+   ],
+   [
+    0.0,
+    -0.33,
+    "Alpine",
+    "#00A1E8",
+    "COL Mexico L39"
+   ],
+   [
+    0.42,
+    -0.94,
+    "Ferrari",
+    "#ED1131",
+    "HAM Mexico L28"
+   ],
+   [
+    0.0,
+    -1.33,
+    "Ferrari",
+    "#ED1131",
+    "HAM Mexico L53"
+   ],
+   [
+    0.0,
+    -1.81,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "HIR Mexico L35"
+   ],
+   [
+    0.5,
+    -4.58,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "HIR Mexico L59"
+   ],
+   [
+    0.0,
+    8.71,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "HIR Mexico L52"
+   ],
+   [
+    0.3,
+    -1.0,
+    "Williams",
+    "#1868DB",
+    "SAI Mexico L36"
+   ],
+   [
+    0.75,
+    -0.71,
+    "Williams",
+    "#1868DB",
+    "SAI Mexico L30"
+   ],
+   [
+    0.51,
+    2.42,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Mexico L33"
+   ],
+   [
+    0.69,
+    1.91,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Mexico L25"
+   ],
+   [
+    0.38,
+    0.83,
+    "McLaren",
+    "#F47600",
+    "PIA Mexico L26"
+   ],
+   [
+    0.57,
+    0.41,
+    "McLaren",
+    "#F47600",
+    "PIA Mexico L20"
+   ],
+   [
+    0.0,
+    -9.25,
+    "McLaren",
+    "#F47600",
+    "NOR United States L10"
+   ],
+   [
+    0.0,
+    -3.85,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United States L7"
+   ],
+   [
+    0.0,
+    -1.07,
+    "Audi",
+    "#F50537",
+    "BOR United States L34"
+   ],
+   [
+    0.0,
+    5.8,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United States L13"
+   ],
+   [
+    0.0,
+    -0.12,
+    "Alpine",
+    "#00A1E8",
+    "GAS United States L7"
+   ],
+   [
+    0.33,
+    -2.2,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United States L39"
+   ],
+   [
+    0.0,
+    -1.58,
+    "Ferrari",
+    "#ED1131",
+    "LEC United States L30"
+   ],
+   [
+    0.0,
+    -2.87,
+    "Aston Martin",
+    "#229971",
+    "STR United States L9"
+   ],
+   [
+    0.0,
+    -0.29,
+    "Audi",
+    "#F50537",
+    "HUL United States L33"
+   ],
+   [
+    0.69,
+    0.49,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United States L41"
+   ],
+   [
+    0.0,
+    0.14,
+    "Alpine",
+    "#00A1E8",
+    "COL United States L40"
+   ],
+   [
+    0.0,
+    -2.5,
+    "Ferrari",
+    "#ED1131",
+    "HAM United States L14"
+   ],
+   [
+    0.0,
+    -1.02,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "CAM United States L36"
+   ],
+   [
+    0.0,
+    1.25,
+    "Williams",
+    "#1868DB",
+    "SAI United States L36"
+   ],
+   [
+    0.0,
+    5.35,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United States L44"
+   ],
+   [
+    0.12,
+    -0.58,
+    "Cadillac",
+    "#909090",
+    "BOT United States L37"
+   ],
+   [
+    0.0,
+    -1.34,
+    "McLaren",
+    "#F47600",
+    "PIA United States L39"
+   ],
+   [
+    0.0,
+    0.47,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United States L7"
+   ],
+   [
+    0.0,
+    2.03,
+    "McLaren",
+    "#F47600",
+    "NOR Qatar L38"
+   ],
+   [
+    0.0,
+    1.29,
+    "McLaren",
+    "#F47600",
+    "NOR Qatar L22"
+   ],
+   [
+    1.12,
+    -2.95,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Qatar L31"
+   ],
+   [
+    0.08,
+    -1.46,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER Qatar L25"
+   ],
+   [
+    0.81,
+    -0.06,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Qatar L31"
+   ],
+   [
+    0.0,
+    0.3,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD Qatar L51"
+   ],
+   [
+    0.23,
+    1.2,
+    "Ferrari",
+    "#ED1131",
+    "LEC Qatar L15"
+   ],
+   [
+    1.11,
+    -0.14,
+    "Ferrari",
+    "#ED1131",
+    "LEC Qatar L30"
+   ],
+   [
+    0.25,
+    0.35,
+    "Ferrari",
+    "#ED1131",
+    "LEC Qatar L26"
+   ],
+   [
+    0.31,
+    -1.31,
+    "Ferrari",
+    "#ED1131",
+    "HAM Qatar L16"
+   ],
+   [
+    0.71,
+    0.05,
+    "Ferrari",
+    "#ED1131",
+    "HAM Qatar L37"
+   ],
+   [
+    0.0,
+    -0.48,
+    "Ferrari",
+    "#ED1131",
+    "HAM Qatar L44"
+   ],
+   [
+    0.64,
+    -1.01,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Qatar L34"
+   ],
+   [
+    0.0,
+    -1.61,
+    "Mercedes",
+    "#00D7B6",
+    "RUS Qatar L39"
+   ],
+   [
+    0.01,
+    0.01,
+    "McLaren",
+    "#F47600",
+    "PIA Qatar L33"
+   ],
+   [
+    0.0,
+    -0.67,
+    "McLaren",
+    "#F47600",
+    "PIA Qatar L47"
+   ],
+   [
+    0.14,
+    2.07,
+    "McLaren",
+    "#F47600",
+    "NOR United Arab Emirates L31"
+   ],
+   [
+    0.0,
+    -0.24,
+    "McLaren",
+    "#F47600",
+    "NOR United Arab Emirates L23"
+   ],
+   [
+    0.35,
+    -2.59,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United Arab Emirates L14"
+   ],
+   [
+    0.66,
+    -4.65,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United Arab Emirates L34"
+   ],
+   [
+    0.0,
+    -1.04,
+    "Red Bull Racing",
+    "#4781D7",
+    "VER United Arab Emirates L54"
+   ],
+   [
+    0.53,
+    2.81,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United Arab Emirates L15"
+   ],
+   [
+    0.1,
+    -0.74,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United Arab Emirates L35"
+   ],
+   [
+    0.0,
+    3.36,
+    "Red Bull Racing",
+    "#4781D7",
+    "HAD United Arab Emirates L21"
+   ],
+   [
+    0.31,
+    -0.98,
+    "Alpine",
+    "#00A1E8",
+    "GAS United Arab Emirates L16"
+   ],
+   [
+    0.0,
+    -0.89,
+    "Alpine",
+    "#00A1E8",
+    "GAS United Arab Emirates L6"
+   ],
+   [
+    0.24,
+    0.14,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Arab Emirates L15"
+   ],
+   [
+    0.41,
+    -1.69,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Arab Emirates L31"
+   ],
+   [
+    0.0,
+    -1.08,
+    "Mercedes",
+    "#00D7B6",
+    "ANT United Arab Emirates L37"
+   ],
+   [
+    0.29,
+    -1.82,
+    "Aston Martin",
+    "#229971",
+    "ALO United Arab Emirates L15"
+   ],
+   [
+    0.0,
+    -0.17,
+    "Aston Martin",
+    "#229971",
+    "ALO United Arab Emirates L50"
+   ],
+   [
+    0.23,
+    -0.7,
+    "Ferrari",
+    "#ED1131",
+    "LEC United Arab Emirates L21"
+   ],
+   [
+    0.0,
+    1.49,
+    "Ferrari",
+    "#ED1131",
+    "LEC United Arab Emirates L48"
+   ],
+   [
+    0.4,
+    -0.15,
+    "Aston Martin",
+    "#229971",
+    "STR United Arab Emirates L23"
+   ],
+   [
+    0.28,
+    -0.17,
+    "Aston Martin",
+    "#229971",
+    "STR United Arab Emirates L36"
+   ],
+   [
+    0.0,
+    0.75,
+    "Aston Martin",
+    "#229971",
+    "STR United Arab Emirates L12"
+   ],
+   [
+    0.33,
+    1.2,
+    "Williams",
+    "#1868DB",
+    "ALB United Arab Emirates L15"
+   ],
+   [
+    0.0,
+    3.25,
+    "Williams",
+    "#1868DB",
+    "ALB United Arab Emirates L42"
+   ],
+   [
+    0.05,
+    1.89,
+    "Williams",
+    "#1868DB",
+    "ALB United Arab Emirates L37"
+   ],
+   [
+    0.45,
+    -0.48,
+    "Audi",
+    "#F50537",
+    "HUL United Arab Emirates L20"
+   ],
+   [
+    0.0,
+    -0.33,
+    "Audi",
+    "#F50537",
+    "HUL United Arab Emirates L42"
+   ],
+   [
+    0.52,
+    -1.34,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United Arab Emirates L22"
+   ],
+   [
+    0.17,
+    0.78,
+    "Racing Bulls",
+    "#6C98FF",
+    "LAW United Arab Emirates L47"
+   ],
+   [
+    0.69,
+    -5.85,
+    "Alpine",
+    "#00A1E8",
+    "COL United Arab Emirates L14"
+   ],
+   [
+    1.32,
+    -3.59,
+    "Alpine",
+    "#00A1E8",
+    "COL United Arab Emirates L34"
+   ],
+   [
+    0.0,
+    -0.79,
+    "Alpine",
+    "#00A1E8",
+    "COL United Arab Emirates L29"
+   ],
+   [
+    0.37,
+    -0.52,
+    "Ferrari",
+    "#ED1131",
+    "HAM United Arab Emirates L16"
+   ],
+   [
+    0.0,
+    0.0,
+    "Ferrari",
+    "#ED1131",
+    "HAM United Arab Emirates L36"
+   ],
+   [
+    0.0,
+    0.35,
+    "Ferrari",
+    "#ED1131",
+    "HAM United Arab Emirates L29"
+   ],
+   [
+    0.47,
+    -2.79,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "CAM United Arab Emirates L24"
+   ],
+   [
+    0.0,
+    -0.9,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "CAM United Arab Emirates L41"
+   ],
+   [
+    0.0,
+    -2.04,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "CAM United Arab Emirates L19"
+   ],
+   [
+    0.42,
+    -0.46,
+    "Williams",
+    "#1868DB",
+    "SAI United Arab Emirates L18"
+   ],
+   [
+    0.89,
+    -2.28,
+    "Williams",
+    "#1868DB",
+    "SAI United Arab Emirates L34"
+   ],
+   [
+    0.0,
+    -2.21,
+    "Williams",
+    "#1868DB",
+    "SAI United Arab Emirates L51"
+   ],
+   [
+    0.38,
+    1.37,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United Arab Emirates L19"
+   ],
+   [
+    0.73,
+    0.08,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United Arab Emirates L32"
+   ],
+   [
+    0.0,
+    0.91,
+    "Mercedes",
+    "#00D7B6",
+    "RUS United Arab Emirates L36"
+   ],
+   [
+    0.03,
+    0.25,
+    "McLaren",
+    "#F47600",
+    "PIA United Arab Emirates L34"
+   ],
+   [
+    0.04,
+    -0.73,
+    "McLaren",
+    "#F47600",
+    "PIA United Arab Emirates L25"
+   ],
+   [
+    0.45,
+    -0.63,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United Arab Emirates L21"
+   ],
+   [
+    0.0,
+    -0.26,
+    "Haas F1 Team",
+    "#9C9FA2",
+    "BEA United Arab Emirates L51"
+   ]
+  ]
+ }
+}
